@@ -1,78 +1,1065 @@
 <!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Catalin Stan — Electronics & Telecommunications Engineer specializing in Android (Kotlin), AI/Computer Vision, Embedded Systems & IoT, and Web Applications.">
+  <meta name="author" content="Catalin Stan">
+  <meta name="theme-color" content="#070b14">
 
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
-        <link href="styles/styles.css" rel="stylesheet">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Catalin Stan • Homepage</title>
-    </head>
-    <body>
-        <nav class="navbar navbar-expand-md navbar-light" id="navmenu">
-            <div class="container-fluid">
-                <a class="navbar-brand logo" href="index.html"><img src="images/logo.png" alt="" width="125"></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://catalinstan.netlify.app/">
+  <meta property="og:title" content="Catalin Stan • Software, Mobile &amp; Embedded Engineer">
+  <meta property="og:description" content="Explore projects in Android (Kotlin &amp; Jetpack Compose), AI Computer Vision (YOLOv10), Embedded Systems (ESP32), and Full-Stack Web/Database Engineering.">
+  <meta property="og:image" content="https://catalinstan.netlify.app/images/profile-image.jpg">
+
+  <title>Catalin Stan • Portfolio</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='url(%23g)'%3ECS%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons: Font Awesome 6 & Devicon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles/main.css">
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('portfolio-theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const theme = saved || (prefersLight ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="navbar__brand" aria-label="Catalin Stan Home">
+        <img src="images/logo.png" alt="Catalin Stan" class="navbar__logo">
+      </a>
+
+      <nav class="navbar__links" aria-label="Primary navigation">
+        <a href="#about" class="navbar__link" data-nav-link="about">
+          <i class="fa-solid fa-user"></i>
+          <span>About</span>
+        </a>
+        <a href="#skills" class="navbar__link" data-nav-link="skills">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Skills</span>
+        </a>
+        <a href="#projects" class="navbar__link" data-nav-link="projects">
+          <i class="fa-solid fa-code"></i>
+          <span>Projects</span>
+        </a>
+        <a href="#experience" class="navbar__link" data-nav-link="experience">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Experience</span>
+        </a>
+        <a href="#contact" class="navbar__link" data-nav-link="contact">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Contact</span>
+        </a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" class="btn--icon" id="themeToggle" aria-label="Toggle color theme" title="Switch light / dark theme">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+        <a href="#contact" class="btn btn--primary btn--sm navbar__cta-desktop">
+          <span>Let's Talk</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <button type="button" class="navbar__toggle" id="mobileMenuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <i class="fa-solid fa-bars" id="mobileMenuIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__list" aria-label="Mobile navigation">
+      <a href="#about" class="mobile-drawer__link" data-mobile-link="about">
+        <i class="fa-solid fa-user"></i> About Me
+      </a>
+      <a href="#skills" class="mobile-drawer__link" data-mobile-link="skills">
+        <i class="fa-solid fa-layer-group"></i> Tech Stack &amp; Skills
+      </a>
+      <a href="#projects" class="mobile-drawer__link" data-mobile-link="projects">
+        <i class="fa-solid fa-code"></i> Featured Projects
+      </a>
+      <a href="#experience" class="mobile-drawer__link" data-mobile-link="experience">
+        <i class="fa-solid fa-graduation-cap"></i> Experience &amp; Education
+      </a>
+      <a href="#contact" class="mobile-drawer__link" data-mobile-link="contact">
+        <i class="fa-solid fa-paper-plane"></i> Contact Me
+      </a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+        <div class="hero__orb hero__orb--3"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero__inner">
+          <div class="hero__content reveal">
+            <div class="hero__status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Bucharest, Romania &bull; Open to collaborations &amp; opportunities</span>
+            </div>
+
+            <h1 class="hero__title">
+              Hi, I'm <span class="text-gradient">Catalin Stan</span>
+            </h1>
+
+            <div class="hero__role" aria-live="polite">
+              <span class="hero__role-prefix">&gt;_</span>
+              <span id="roleRotator">Android &amp; Kotlin Developer</span>
+              <span class="hero__cursor" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero__description">
+              Electronics &amp; Telecommunications engineer from ETTI Bucharest building practical software across
+              <strong>Android (Kotlin)</strong>, <strong>AI Computer Vision</strong>, <strong>Embedded &amp; IoT systems</strong>, and <strong>Networking</strong>.
+            </p>
+
+            <div class="hero__cta">
+              <a href="#projects" class="btn btn--primary">
+                <i class="fa-solid fa-rocket"></i>
+                <span>Explore Projects</span>
+              </a>
+              <a href="#contact" class="btn btn--secondary">
+                <i class="fa-regular fa-envelope"></i>
+                <span>Get in Touch</span>
+              </a>
+            </div>
+
+            <div class="hero__socials">
+              <span class="hero__socials-label">Find me on</span>
+              <a href="https://github.com/stan4695" target="_blank" rel="noopener noreferrer" class="btn--icon" aria-label="GitHub Profile" title="GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/catalin-stan4695/" target="_blank" rel="noopener noreferrer" class="btn--icon" aria-label="LinkedIn Profile" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="https://www.youtube.com/@stan4695yt" target="_blank" rel="noopener noreferrer" class="btn--icon" aria-label="YouTube Channel" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="mailto:scatalin800@gmail.com" class="btn--icon" aria-label="Send Email" title="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__visual reveal reveal-delay-1">
+            <div class="portrait-frame">
+              <div class="portrait-frame__ring" aria-hidden="true"></div>
+              <div class="portrait-frame__border">
+                <img src="images/profile-image.jpg" alt="Portrait of Catalin Stan by the sea" class="portrait-frame__img">
+              </div>
+              <div class="floating-chip floating-chip--1" aria-hidden="true">
+                <i class="fa-brands fa-android"></i>
+                <span>Kotlin &amp; Compose</span>
+              </div>
+              <div class="floating-chip floating-chip--2" aria-hidden="true">
+                <i class="fa-solid fa-microchip"></i>
+                <span>ESP32 &amp; IoT</span>
+              </div>
+              <div class="floating-chip floating-chip--3" aria-hidden="true">
+                <i class="fa-solid fa-eye"></i>
+                <span>AI &amp; YOLOv10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Highlights Strip -->
+        <div class="hero__metrics">
+          <div class="metric-card reveal">
+            <div class="metric-card__icon">
+              <i class="fa-solid fa-diagram-project"></i>
+            </div>
+            <div>
+              <div class="metric-card__value">7+</div>
+              <div class="metric-card__label">Engineering Projects</div>
+            </div>
+          </div>
+          <div class="metric-card reveal reveal-delay-1">
+            <div class="metric-card__icon">
+              <i class="fa-solid fa-university"></i>
+            </div>
+            <div>
+              <div class="metric-card__value">ETTI UPB</div>
+              <div class="metric-card__label">Electronics &amp; Telecom</div>
+            </div>
+          </div>
+          <div class="metric-card reveal reveal-delay-2">
+            <div class="metric-card__icon">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <div>
+              <div class="metric-card__value">CCNA 1</div>
+              <div class="metric-card__label">Networking Certified</div>
+            </div>
+          </div>
+          <div class="metric-card reveal reveal-delay-3">
+            <div class="metric-card__icon">
+              <i class="fa-solid fa-cubes"></i>
+            </div>
+            <div>
+              <div class="metric-card__value">End-to-End</div>
+              <div class="metric-card__label">Hardware to Mobile UI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section class="section section--alt" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">
+            <i class="fa-solid fa-compass"></i> About Me
+          </span>
+          <h2 class="section-title">Bridging hardware, intelligence, and intuitive software</h2>
+          <p class="section-subtitle">
+            From microcontroller sensors and network protocols to native Android interfaces powered by deep learning.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story reveal">
+            <p>
+              I'm <strong>Stan Cătălin-Ionel</strong>, an engineer trained at the
+              <strong>Faculty of Electronics, Telecommunications, and Information Technology (ETTI)</strong>
+              in Bucharest, with a deep passion for software development, mobile applications, embedded systems, and networking.
+            </p>
+            <p>
+              Fascinated by technology from a young age, I enjoy turning real-world problems into complete, reliable systems —
+              whether that means training a real-time <strong>YOLOv10 computer vision model</strong> to assist visually impaired
+              pedestrians, crafting a native <strong>Jetpack Compose parking assistant</strong> with Bluetooth automation and live
+              sensor compass navigation, or wiring <strong>ESP32 and ultrasonic hardware</strong> for autonomous robotics.
+            </p>
+            <p>
+              Outside of engineering and code, I love exploring <strong>photography</strong> — bringing the same eye for composition,
+              clarity, and detail into every interface I build.
+            </p>
+
+            <div class="about-tags">
+              <span class="interest-pill"><i class="fa-brands fa-android"></i> Mobile Engineering</span>
+              <span class="interest-pill"><i class="fa-solid fa-brain"></i> Computer Vision &amp; AI</span>
+              <span class="interest-pill"><i class="fa-solid fa-microchip"></i> Embedded &amp; IoT</span>
+              <span class="interest-pill"><i class="fa-solid fa-network-wired"></i> Networking</span>
+              <span class="interest-pill"><i class="fa-solid fa-camera-retro"></i> Photography</span>
+            </div>
+          </div>
+
+          <div class="about-pillars">
+            <div class="pillar-card reveal reveal-delay-1">
+              <div class="pillar-card__icon">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+              </div>
+              <div>
+                <h3>Native Android &amp; AI Systems</h3>
+                <p>Building offline-first Kotlin &amp; Jetpack Compose apps integrating on-device TFLite vision models, hardware sensors, CameraX, and Room databases.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card reveal reveal-delay-2">
+              <div class="pillar-card__icon">
+                <i class="fa-solid fa-wave-square"></i>
+              </div>
+              <div>
+                <h3>Embedded Hardware &amp; IoT</h3>
+                <p>Designing real-time C++ firmware for ESP32 and Intel Galileo platforms with Bluetooth, Wi-Fi REST API bridges, and ultrasonic obstacle avoidance.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card reveal reveal-delay-3">
+              <div class="pillar-card__icon">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <div>
+                <h3>Web, Databases &amp; Networking</h3>
+                <p>Developing structured relational MySQL backends, Java/JSP admin dashboards, JavaFX desktop tools, and solid CCNA-grounded network architectures.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">
+            <i class="fa-solid fa-screwdriver-wrench"></i> Capabilities
+          </span>
+          <h2 class="section-title">Tech Stack &amp; Core Skills</h2>
+          <p class="section-subtitle">
+            Technologies, frameworks, and engineering practices I use to design and ship projects from concept to production.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <div class="skill-group__head">
+              <div class="skill-group__icon"><i class="fa-solid fa-terminal"></i></div>
+              <h3 class="skill-group__title">Programming Languages</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip"><i class="devicon-kotlin-plain"></i> Kotlin</span>
+              <span class="skill-chip"><i class="devicon-java-plain"></i> Java</span>
+              <span class="skill-chip"><i class="devicon-cplusplus-plain"></i> C++</span>
+              <span class="skill-chip"><i class="devicon-python-plain"></i> Python</span>
+              <span class="skill-chip"><i class="fa-solid fa-database"></i> SQL</span>
+              <span class="skill-chip"><i class="fa-solid fa-microchip"></i> Verilog</span>
+              <span class="skill-chip"><i class="devicon-matlab-plain"></i> MATLAB</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal reveal-delay-1">
+            <div class="skill-group__head">
+              <div class="skill-group__icon"><i class="fa-solid fa-mobile-screen"></i></div>
+              <h3 class="skill-group__title">Mobile &amp; AI / Vision</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip"><i class="devicon-android-plain"></i> Android SDK</span>
+              <span class="skill-chip"><i class="devicon-jetpackcompose-plain"></i> Jetpack Compose</span>
+              <span class="skill-chip"><i class="fa-solid fa-cubes"></i> Dagger Hilt &amp; Room</span>
+              <span class="skill-chip"><i class="fa-solid fa-camera"></i> CameraX &amp; OSM</span>
+              <span class="skill-chip"><i class="devicon-pytorch-original"></i> PyTorch &amp; TFLite</span>
+              <span class="skill-chip"><i class="fa-solid fa-eye"></i> YOLOv10</span>
+              <span class="skill-chip"><i class="devicon-opencv-plain"></i> OpenCV</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal">
+            <div class="skill-group__head">
+              <div class="skill-group__icon"><i class="fa-solid fa-globe"></i></div>
+              <h3 class="skill-group__title">Web &amp; Databases</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip"><i class="devicon-html5-plain"></i> HTML5</span>
+              <span class="skill-chip"><i class="devicon-css3-plain"></i> CSS3</span>
+              <span class="skill-chip"><i class="devicon-javascript-plain"></i> JavaScript</span>
+              <span class="skill-chip"><i class="devicon-mysql-plain"></i> MySQL</span>
+              <span class="skill-chip"><i class="devicon-tomcat-line"></i> JSP &amp; Tomcat</span>
+              <span class="skill-chip"><i class="fa-solid fa-desktop"></i> JavaFX / FXML</span>
+              <span class="skill-chip"><i class="devicon-bootstrap-plain"></i> Bootstrap</span>
+            </div>
+          </div>
+
+          <div class="skill-group reveal reveal-delay-1">
+            <div class="skill-group__head">
+              <div class="skill-group__icon"><i class="fa-solid fa-microchip"></i></div>
+              <h3 class="skill-group__title">Embedded, Networking &amp; Tools</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip"><i class="fa-solid fa-wifi"></i> ESP32 (Wi-Fi / BT)</span>
+              <span class="skill-chip"><i class="devicon-arduino-plain"></i> Arduino / Galileo</span>
+              <span class="skill-chip"><i class="fa-solid fa-network-wired"></i> Networking (CCNA)</span>
+              <span class="skill-chip"><i class="devicon-linux-plain"></i> Linux / Ubuntu</span>
+              <span class="skill-chip"><i class="devicon-git-plain"></i> Git &amp; GitHub</span>
+              <span class="skill-chip"><i class="fa-solid fa-broadcast-tower"></i> Bluetooth &amp; Sensors</span>
+            </div>
+          </div>
+
+          <div class="skill-group skill-group--full reveal">
+            <div class="skill-group__head">
+              <div class="skill-group__icon"><i class="fa-solid fa-people-group"></i></div>
+              <h3 class="skill-group__title">Engineering Mindset &amp; Soft Skills</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip"><i class="fa-solid fa-lightbulb"></i> Problem Solving</span>
+              <span class="skill-chip"><i class="fa-solid fa-magnifying-glass-chart"></i> Critical Thinking</span>
+              <span class="skill-chip"><i class="fa-solid fa-handshake"></i> Teamwork &amp; Collaboration</span>
+              <span class="skill-chip"><i class="fa-solid fa-bullseye"></i> Attention to Detail</span>
+              <span class="skill-chip"><i class="fa-solid fa-clock"></i> Self-Discipline</span>
+              <span class="skill-chip"><i class="fa-solid fa-arrows-spin"></i> Fast Adaptability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">
+            <i class="fa-solid fa-code-branch"></i> Portfolio
+          </span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            A curated selection of mobile, AI, embedded IoT, and web applications I've designed and built. Click any project for architecture highlights.
+          </p>
+        </div>
+
+        <div class="projects-toolbar reveal">
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All Projects</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="mobile-ai">Mobile &amp; AI</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="embedded">Embedded &amp; IoT</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="web-desktop">Web &amp; Desktop</button>
+          </div>
+          <span class="projects-count" id="projectsCount">Showing 7 of 7 projects</span>
+        </div>
+
+        <div class="projects-grid projects-grid--bento" id="projectsGrid">
+          <!-- 1. ParkMate -->
+          <article class="project-card project-card--wide reveal" data-category="mobile-ai" data-project-id="parkmate">
+            <div class="project-card__media">
+              <img src="images/projects/parkmate.jpg" alt="ParkMate Android Parking Assistant illustration" class="project-card__img" loading="lazy">
+              <div class="project-card__overlay"></div>
+              <div class="project-card__badges">
+                <span class="project-badge project-badge--highlight"><i class="fa-solid fa-star"></i> Featured</span>
+                <span class="project-badge">Mobile &bull; 2026</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">ParkMate &mdash; Smart Android Parking Assistant</h3>
+              <p class="project-card__desc">
+                Native Kotlin &amp; Jetpack Compose app that automatically remembers where you parked when car Bluetooth disconnects,
+                pairs spots with annotated CameraX photos and paid parking timers, and guides you back via a live sensor compass.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-tag">Kotlin</span>
+                <span class="tech-tag">Jetpack Compose</span>
+                <span class="tech-tag">Material 3</span>
+                <span class="tech-tag">Room &amp; Hilt</span>
+                <span class="tech-tag">CameraX</span>
+                <span class="tech-tag">OpenStreetMap</span>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-open-project="parkmate">
+                  <i class="fa-solid fa-circle-info"></i> Details
                 </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link" href="projects.html"><i class="fa-solid fa-code"></i>Projects</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="resume.html"><i class="fa-solid fa-file"></i>Resume</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="contact-me.html"><i class="fa-regular fa-address-card"></i>Contact Me</a>
-                        </li>
-                    </ul>
-                </div>
+                <a href="https://github.com/stan4695/ParkMate" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub Repo
+                </a>
+              </div>
             </div>
-        </nav>
-        <main>
-            <div class="intro container-fluid d-flex flex-column justify-content-center align-items-center">
-                <div class="container-fluid d-flex flex-column flex-md-row justify-content-center align-items-center">
-                    <img src="images/profile-image.jpg" class="profile-image">
-                    <div class="d-flex flex-column justify-content-center align-items-start">
-                        <h1 class="roboto-bold">Hi! &#128075; I'm Catalin</h1>
-                        <p class="roboto-light">I'm a student at the Faculty of Electronics, Telecommunications, and Information Technology in Bucharest, with a keen interest in programming and networking.</p>
+          </article>
+
+          <!-- 2. AINavAssist -->
+          <article class="project-card project-card--wide reveal reveal-delay-1" data-category="mobile-ai" data-project-id="ainavassist">
+            <div class="project-card__media">
+              <img src="images/projects/ainavassist.jpg" alt="AINavAssist AI Obstacle Detection System illustration" class="project-card__img" loading="lazy">
+              <div class="project-card__overlay"></div>
+              <div class="project-card__badges">
+                <span class="project-badge project-badge--highlight"><i class="fa-solid fa-award"></i> Bachelor's Thesis</span>
+                <span class="project-badge">AI &amp; Mobile &bull; 2025</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">AINavAssist &mdash; AI Assistive Navigation System</h3>
+              <p class="project-card__desc">
+                Real-time obstacle detection Android system helping visually impaired individuals navigate safely using a custom-trained
+                YOLOv10n TFLite model, ESP32 Bluetooth distance sensors, and multimodal voice (TTS) + adaptive haptic alerts.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-tag">Kotlin</span>
+                <span class="tech-tag">YOLOv10n</span>
+                <span class="tech-tag">PyTorch</span>
+                <span class="tech-tag">TFLite</span>
+                <span class="tech-tag">ESP32</span>
+                <span class="tech-tag">OpenCV</span>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-open-project="ainavassist">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="https://github.com/stan4695/AINavAssist" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Music Store Admin Web -->
+          <article class="project-card reveal" data-category="web-desktop" data-project-id="music-store">
+            <div class="project-card__media">
+              <img src="images/projects/music-store.jpg" alt="Music Store Admin Web Dashboard illustration" class="project-card__img" loading="lazy">
+              <div class="project-card__overlay"></div>
+              <div class="project-card__badges">
+                <span class="project-badge">Web App &bull; 2025</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Music Store Admin Web</h3>
+              <p class="project-card__desc">
+                Role-based web administration platform built with JavaServer Pages and MySQL to manage album inventory, client accounts,
+                and orders with hashed authentication and dynamic table sorting.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">JSP</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">Tomcat 10</span>
+                <span class="tech-tag">Bootstrap</span>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-open-project="music-store">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="https://github.com/stan4695/music_store_admin_web" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Obstacle Detection & Avoidance System -->
+          <article class="project-card reveal reveal-delay-1" data-category="embedded" data-project-id="obstacle-avoidance">
+            <div class="project-card__media">
+              <img src="images/projects/obstacle-avoidance.jpg" alt="Autonomous Obstacle Detection and Avoidance Rover illustration" class="project-card__img" loading="lazy">
+              <div class="project-card__overlay"></div>
+              <div class="project-card__badges">
+                <span class="project-badge">Embedded &bull; 2024</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Obstacle Detection &amp; Avoidance System</h3>
+              <p class="project-card__desc">
+                Autonomous robotic vehicle controlled by an Intel Galileo Gen 2 board and three HC-SR04 ultrasonic sensors that measures
+                surroundings in real time and dynamically steers away from collisions.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-tag">C++</span>
+                <span class="tech-tag">Intel Galileo Gen 2</span>
+                <span class="tech-tag">HC-SR04</span>
+                <span class="tech-tag">Electronics</span>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-open-project="obstacle-avoidance">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="https://github.com/stan4695/Obstacle-Detection-Avoidance-System" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. ESP32 Wi-Fi & Bluetooth Communication -->
+          <article class="project-card reveal reveal-delay-2" data-category="embedded" data-project-id="esp32-iot">
+            <div class="project-card__media">
+              <img src="images/projects/esp32-iot.jpg" alt="ESP32 Wi-Fi and Bluetooth IoT Communication illustration" class="project-card__img" loading="lazy">
+              <div class="project-card__overlay"></div>
+              <div class="project-card__badges">
+                <span class="project-badge">IoT &bull; 2024</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">ESP32 Wi-Fi &amp; Bluetooth Bridge</h3>
+              <p class="project-card__desc">
+                Dual-protocol IoT firmware running on an ESP32 microcontroller that fetches structured JSON data from a remote REST API
+                over Wi-Fi and relays it reliably to a companion mobile app via Bluetooth.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-tag">C++</span>
+                <span class="tech-tag">ESP32</span>
+                <span class="tech-tag">Wi-Fi</span>
+                <span class="tech-tag">Bluetooth</span>
+                <span class="tech-tag">REST API</span>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-open-project="esp32-iot">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="https://github.com/stan4695/ESP32_Bluetooth_Wi-Fi_Communication" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. CRUD App (JavaFX) -->
+          <article class="project-card project-card--wide reveal" data-category="web-desktop" data-project-id="crud-app">
+            <div class="project-card__media">
+              <img src="images/projects/crud-app.jpg" alt="JavaFX MySQL CRUD Desktop Application illustration" class="project-card__img" loading="lazy">
+              <div class="project-card__overlay"></div>
+              <div class="project-card__badges">
+                <span class="project-badge">Desktop &bull; 2025</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Telecom CRUD Management App</h3>
+              <p class="project-card__desc">
+                Interactive JavaFX &amp; FXML desktop application for managing Many-to-Many MySQL relationships between telecom
+                subscribers, providers, and active subscriptions with full CRUD operations.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">JavaFX</span>
+                <span class="tech-tag">FXML</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">MVC</span>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-open-project="crud-app">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="https://github.com/stan4695/CRUD-App" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Web Database Interface -->
+          <article class="project-card project-card--wide reveal reveal-delay-1" data-category="web-desktop" data-project-id="web-database">
+            <div class="project-card__media">
+              <img src="images/projects/web-database.jpg" alt="Web Database Interface JSP MySQL illustration" class="project-card__img" loading="lazy">
+              <div class="project-card__overlay"></div>
+              <div class="project-card__badges">
+                <span class="project-badge">Web &bull; 2024</span>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Web Database Interface</h3>
+              <p class="project-card__desc">
+                Server-side database management web interface powered by JavaServer Pages, reusable JavaBeans data-access classes,
+                Apache Tomcat 10, and MySQL for responsive relational record control.
+              </p>
+              <div class="project-card__tech">
+                <span class="tech-tag">Java</span>
+                <span class="tech-tag">JSP</span>
+                <span class="tech-tag">HTML5 &amp; CSS3</span>
+                <span class="tech-tag">MySQL</span>
+                <span class="tech-tag">Apache Tomcat</span>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-open-project="web-database">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="https://github.com/stan4695/Web-Database-Interface" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <i class="fa-brands fa-github"></i> GitHub Repo
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & EDUCATION SECTION ==================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">
+            <i class="fa-solid fa-timeline"></i> Background
+          </span>
+          <h2 class="section-title">Experience &amp; Education</h2>
+          <p class="section-subtitle">
+            Academic foundations, technical competitions, certifications, and community contributions that shaped my engineering journey.
+          </p>
+        </div>
+
+        <div class="timeline-grid">
+          <!-- Experience Column -->
+          <div class="reveal">
+            <div class="timeline-col__header">
+              <div class="timeline-col__icon"><i class="fa-solid fa-briefcase"></i></div>
+              <h3 class="timeline-col__title">Activities &amp; Competitions</h3>
+            </div>
+
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-item__meta">
+                  <span class="timeline-item__date">March 2024</span>
+                  <span class="timeline-item__location"><i class="fa-solid fa-location-dot"></i> Bucharest, RO</span>
+                </div>
+                <h4 class="timeline-item__role">Hackathon Contestant &mdash; CTF Track</h4>
+                <span class="timeline-item__org">Electron Hackathon &bull; LSE &times; ETTI</span>
+                <ul class="timeline-item__list">
+                  <li>Solved complex technical puzzles and practical security &amp; logic challenges in the Capture The Flag (CTF) competition.</li>
+                  <li>Participated in expert-led workshops by Lucian Gruia and Horia Cucu covering engineering effectiveness and AI-based speech recognition.</li>
+                  <li>Demonstrated rapid problem-solving and teamwork under tight competitive deadlines.</li>
+                </ul>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-item__meta">
+                  <span class="timeline-item__date">May 2023</span>
+                  <span class="timeline-item__location"><i class="fa-solid fa-location-dot"></i> Bucharest, RO</span>
+                </div>
+                <h4 class="timeline-item__role">Contestant &amp; Product Presenter</h4>
+                <a href="http://www.electronica.pub.ro/images/continut/evenimente/concursuri/ses_student/2023/Sesiune_comunicari_04-4_UPB_ETTI_2023.pdf" target="_blank" rel="noopener noreferrer" class="timeline-item__org">
+                  Student Scientific Communications Session &bull; UPB ETTI
+                  <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i>
+                </a>
+                <ul class="timeline-item__list">
+                  <li>Collaborated in a four-member team to conceptualize and architect a smart trip-planning application.</li>
+                  <li>Led UI/UX mockup design and product storytelling to communicate user value clearly.</li>
+                  <li>Presented the architecture, features, and technical roadmap before a faculty judging panel.</li>
+                </ul>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-item__meta">
+                  <span class="timeline-item__date">November 2022</span>
+                  <span class="timeline-item__location"><i class="fa-solid fa-location-dot"></i> Bucharest, RO</span>
+                </div>
+                <h4 class="timeline-item__role">Robochallenge Volunteer &mdash; Social Media Responsible</h4>
+                <a href="https://lsebucuresti.org/" target="_blank" rel="noopener noreferrer" class="timeline-item__org">
+                  League of Electronics Students (LSE)
+                  <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i>
+                </a>
+                <ul class="timeline-item__list">
+                  <li>Produced engaging posts, stories, and reels spotlighting international robotics teams, robots, and arena battles.</li>
+                  <li>Coordinated with the media team to execute a live multi-day event communication strategy.</li>
+                  <li>Strengthened skills in visual storytelling, community management, and audience analytics.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <!-- Education Column -->
+          <div class="reveal reveal-delay-1">
+            <div class="timeline-col__header">
+              <div class="timeline-col__icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <h3 class="timeline-col__title">Education &amp; Certifications</h3>
+            </div>
+
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-item__meta">
+                  <span class="timeline-item__date">2021 &mdash; 2025</span>
+                  <span class="timeline-item__location"><i class="fa-solid fa-location-dot"></i> Bucharest, RO</span>
+                </div>
+                <h4 class="timeline-item__role">B.Sc. in Technologies &amp; Telecommunication Systems (TST)</h4>
+                <span class="timeline-item__org">Faculty of Electronics, Telecommunications &amp; IT (ETTI &bull; UPB)</span>
+                <ul class="timeline-item__list">
+                  <li>Bachelor's Thesis: <em>AINavAssist</em> &mdash; real-time YOLOv10n &amp; ESP32 assistive navigation system for visually impaired users.</li>
+                  <li>Focused on network architectures, microprocessors, embedded systems, and software engineering.</li>
+                </ul>
+
+                <details class="coursework-details">
+                  <summary>
+                    <span>View Relevant Coursework &amp; Grades</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </summary>
+                  <div class="coursework-list">
+                    <div class="coursework-item">
+                      <span>Microprocessor Architecture</span>
+                      <span class="grade-pill">10 / 10</span>
                     </div>
+                    <div class="coursework-item">
+                      <span>Basics of Operating Systems &amp; Virtualization</span>
+                      <span class="grade-pill">10 / 10</span>
+                    </div>
+                    <div class="coursework-item">
+                      <span>Project 1 &mdash; Electronic Devices &amp; Circuits</span>
+                      <span class="grade-pill">10 / 10</span>
+                    </div>
+                    <div class="coursework-item">
+                      <span>Project 2 &mdash; Programmable Electronics</span>
+                      <span class="grade-pill">10 / 10</span>
+                    </div>
+                    <div class="coursework-item">
+                      <span>Network Architectures and Internet</span>
+                      <span class="grade-pill">9 / 10</span>
+                    </div>
+                    <div class="coursework-item">
+                      <span>Digital Integrated Circuits</span>
+                      <span class="grade-pill">9 / 10</span>
+                    </div>
+                    <div class="coursework-item">
+                      <span>Microcontrollers</span>
+                      <span class="grade-pill">8 / 10</span>
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-item__meta">
+                  <span class="timeline-item__date">Nov 2023 &mdash; Jan 2024</span>
+                  <span class="timeline-item__location"><i class="fa-solid fa-location-dot"></i> Bucharest, RO</span>
                 </div>
-                <a href="#cards-section" class = "scroll-down-link"><i class="fa-solid fa-arrow-down-long"></i></a>
+                <h4 class="timeline-item__role">CCNA 1 &mdash; Introduction to Networks</h4>
+                <span class="timeline-item__org">Telecom Academy</span>
+                <ul class="timeline-item__list">
+                  <li>Hands-on training in IPv4/IPv6 addressing, subnetting, Ethernet switching, Cisco IOS configuration, and network security fundamentals.</li>
+                </ul>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-item__meta">
+                  <span class="timeline-item__date">2017 &mdash; 2021</span>
+                  <span class="timeline-item__location"><i class="fa-solid fa-location-dot"></i> T&acirc;rgovi&#537;te, RO</span>
+                </div>
+                <h4 class="timeline-item__role">Mathematics &amp; Computer Science</h4>
+                <span class="timeline-item__org">Constantin Cantacuzino National College</span>
+                <ul class="timeline-item__list">
+                  <li>Built a strong foundation in algorithms, data structures, C++, and analytical mathematics.</li>
+                </ul>
+              </article>
             </div>
-            <div id="cards-section" class="cards-section container-fluid d-flex flex-row flex-wrap justify-content-center align-items-center">
-                <div class="card project-card">
-                    <h3 class="projects-card-header d-flex flex-column align-items-center roboto-bold"><i class="fa-solid fa-code"></i>Projects</h3>
-                    <p class="cards-description-projects roboto-light">Explore my featured projects showcasing innovative designs, coding solutions, and creative work. Dive into detailed case studies and behind-the-scenes insights on the dedicated Projects page.</p>
-                    <a href="projects.html" class="btn btn-primary projects-btn">Explore projects!</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">
+            <i class="fa-solid fa-paper-plane"></i> Contact Me
+          </span>
+          <h2 class="section-title">Let's build something <span class="text-gradient">great together</span></h2>
+          <p class="section-subtitle">
+            Have an idea, an engineering role, or a project collaboration in mind? Drop a message below and I'll reply promptly.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Info Column -->
+          <div class="contact-info reveal">
+            <p class="contact-info__lead">
+              Whether you're looking for a developer passionate about Android, AI, embedded systems, or full-stack software —
+              or simply want to connect and talk tech or photography — my inbox is always open.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-card">
+                <div class="contact-card__left">
+                  <div class="contact-card__icon">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div>
+                    <span class="contact-card__label">Direct Email</span>
+                    <a href="mailto:scatalin800@gmail.com" class="contact-card__value">scatalin800@gmail.com</a>
+                  </div>
                 </div>
-                <div class="resume-card card">
-                    <h3 class="resume-card-header d-flex flex-column align-items-center roboto-bold"><i class="fa-solid fa-file"></i>Resume</h3>
-                    <p class="cards-description-resume roboto-light">View my professional journey, skills, and experience. Discover key roles, accomplishments, and qualifications in my Resume, highlighting my growth and expertise.</p>
-                    <a href="resume.html" class="btn btn-outline-primary resume-btn">Learn more!</a>
+                <button type="button" class="copy-btn" id="copyEmailBtn" data-email="scatalin800@gmail.com" aria-label="Copy email address">
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-card__left">
+                  <div class="contact-card__icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div>
+                    <span class="contact-card__label">Location</span>
+                    <span class="contact-card__value">Bucharest, Romania (EET / UTC+2)</span>
+                  </div>
                 </div>
-                <div class="card contact-me-card">
-                    <h3 class="contact-me-card-header d-flex flex-column align-items-center roboto-bold"><i class="fa-regular fa-address-card"></i>Contact Me</h3>
-                    <p class="cards-description-contact-me roboto-light">Get in touch! Reach out for collaborations, inquiries, or just to connect. I'd love to hear from you.</p>
-                    <a href="contact-me.html" class="btn btn-primary contact-me-btn">Get in touch!</a>
+              </div>
+
+              <div class="contact-card">
+                <div class="contact-card__left">
+                  <div class="contact-card__icon">
+                    <i class="fa-solid fa-bolt"></i>
+                  </div>
+                  <div>
+                    <span class="contact-card__label">Typical Response</span>
+                    <span class="contact-card__value">Usually within 24 hours</span>
+                  </div>
                 </div>
+              </div>
             </div>
-        </main>
-        <footer>
-            <div class="footer container-fluid d-flex flex-row align-items-center justify-content-around">
-                <div class="footer-logo"><img src="images/logo.png" alt="footer-logo" width="115vw"></div>
-                <div class="social-media-logos d-flex flex-row align-items-center">
-                    <div class="github"><a class="github-link" href="https://github.com/stan4695" target="_blank"><i class="fa-brands fa-github"></i></a></div>
-                    <div class="linkedin"><a class="linkedin-link" href="https://www.linkedin.com/in/catalin-stan4695/" target="_blank"><i class="fa-brands fa-linkedin"></i></a></div>
-                    <div class="youtube"><a class="youtube-link" href="https://www.youtube.com/@stan4695yt" target="_blank"><i class="fa-brands fa-youtube"></i></a></div>
-                </div>
+
+            <div class="contact-social-row">
+              <a href="https://github.com/stan4695" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/catalin-stan4695/" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+              </a>
+              <a href="https://www.youtube.com/@stan4695yt" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <i class="fa-brands fa-youtube"></i> YouTube
+              </a>
             </div>
-        </footer>
-    </body>
+          </div>
+
+          <!-- Right Functional Form Column -->
+          <div class="contact-form-card reveal reveal-delay-1">
+            <div id="contactFormContainer">
+              <div class="contact-form__head">
+                <h3>Send a Message</h3>
+                <p>Choose a quick topic or write your own subject below.</p>
+              </div>
+
+              <div class="topic-chips" role="group" aria-label="Quick message topics">
+                <button type="button" class="topic-chip" data-topic="Job Opportunity">Job Opportunity</button>
+                <button type="button" class="topic-chip" data-topic="Project Collaboration">Project Collaboration</button>
+                <button type="button" class="topic-chip" data-topic="Technical Inquiry">Technical Inquiry</button>
+                <button type="button" class="topic-chip" data-topic="Just Saying Hi">Just Saying Hi</button>
+              </div>
+
+              <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                <input type="hidden" name="form-name" value="contact">
+                <p class="hp-field">
+                  <label>Don't fill this out if you're human: <input name="bot-field" id="botField" tabindex="-1" autocomplete="off"></label>
+                </p>
+
+                <div class="form-row">
+                  <div class="form-group" data-field="name">
+                    <label for="nameInput" class="form-label">
+                      <span>Full Name <span class="form-label__req">*</span></span>
+                    </label>
+                    <input type="text" id="nameInput" name="name" class="form-input" placeholder="Alex Popescu" autocomplete="name" required minlength="2" maxlength="100">
+                    <span class="form-error"><i class="fa-solid fa-circle-exclamation"></i> Please enter your name (at least 2 characters).</span>
+                  </div>
+
+                  <div class="form-group" data-field="email">
+                    <label for="emailInput" class="form-label">
+                      <span>Email Address <span class="form-label__req">*</span></span>
+                    </label>
+                    <input type="email" id="emailInput" name="email" class="form-input" placeholder="alex@example.com" autocomplete="email" required maxlength="150">
+                    <span class="form-error"><i class="fa-solid fa-circle-exclamation"></i> Please enter a valid email address.</span>
+                  </div>
+                </div>
+
+                <div class="form-group" data-field="subject">
+                  <label for="subjectInput" class="form-label">
+                    <span>Subject <span class="form-label__req">*</span></span>
+                  </label>
+                  <input type="text" id="subjectInput" name="subject" class="form-input" placeholder="e.g. Android / Embedded Collaboration" required minlength="3" maxlength="160">
+                  <span class="form-error"><i class="fa-solid fa-circle-exclamation"></i> Please add a short subject (at least 3 characters).</span>
+                </div>
+
+                <div class="form-group" data-field="message">
+                  <label for="messageInput" class="form-label">
+                    <span>Message <span class="form-label__req">*</span></span>
+                    <span class="form-char-count" id="charCount">0 / 2000</span>
+                  </label>
+                  <textarea id="messageInput" name="message" class="form-input" rows="5" placeholder="Tell me about your project, role, or question..." required minlength="10" maxlength="2000"></textarea>
+                  <span class="form-error"><i class="fa-solid fa-circle-exclamation"></i> Please write a message of at least 10 characters.</span>
+                </div>
+
+                <button type="submit" class="btn btn--primary form-submit" id="submitBtn">
+                  <i class="fa-solid fa-paper-plane" id="submitIcon"></i>
+                  <span id="submitText">Send Message</span>
+                </button>
+
+                <div class="form-status form-status--error" id="formErrorBanner" role="alert" aria-live="assertive"></div>
+
+                <p class="form-privacy">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <span>Your email is only used to reply to your message and is never shared.</span>
+                </p>
+              </form>
+            </div>
+
+            <!-- Animated Success Confirmation Panel -->
+            <div class="form-success-panel" id="formSuccessPanel" role="status" aria-live="polite">
+              <div class="success-checkmark">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h3>Message Sent Successfully!</h3>
+              <p id="successSummary">
+                Thank you for reaching out! Your message has been delivered to Catalin and you'll receive a response soon.
+              </p>
+              <button type="button" class="btn btn--secondary" id="sendAnotherBtn">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Send Another Message</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#top" aria-label="Back to top">
+          <img src="images/logo.png" alt="Catalin Stan" class="footer__logo">
+        </a>
+        <p class="footer__copy">&copy; <span id="currentYear">2026</span> Catalin Stan. Crafted with precision in Bucharest.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer__socials">
+        <a href="https://github.com/stan4695" target="_blank" rel="noopener noreferrer" class="btn--icon" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/catalin-stan4695/" target="_blank" rel="noopener noreferrer" class="btn--icon" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.youtube.com/@stan4695yt" target="_blank" rel="noopener noreferrer" class="btn--icon" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog" role="document">
+      <div class="modal-dialog__media">
+        <img src="" alt="" id="modalImage">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close project details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-dialog__body">
+        <div class="modal-dialog__category" id="modalCategory"></div>
+        <h3 class="modal-dialog__title" id="modalTitle"></h3>
+        <p class="modal-dialog__desc" id="modalDesc"></p>
+
+        <h4 class="modal-dialog__highlights-title">Key Architecture &amp; Features</h4>
+        <ul class="modal-dialog__highlights" id="modalHighlights"></ul>
+
+        <div class="project-card__tech" id="modalTech"></div>
+
+        <div class="modal-dialog__footer" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Scroll back to top" title="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <!-- Main Script -->
+  <script src="scripts/main.js" defer></script>
+</body>
 </html>
