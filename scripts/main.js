@@ -570,7 +570,6 @@ function initContactForm() {
   const topicChips = document.querySelectorAll('.topic-chip');
 
   const TARGET_EMAIL = 'scatalin800@gmail.com';
-  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${TARGET_EMAIL}`;
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   // Quick topic selection
@@ -687,56 +686,24 @@ function initContactForm() {
 
   const isLocalhost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
-  const sendViaNetlifyForms = async (payload) => {
+  const sendViaNetlifyForms = async () => {
     if (isLocalhost) return false;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+
     try {
-      const encoded = new URLSearchParams({
-        'form-name': 'contact',
-        name: payload.name,
-        email: payload.email,
-        subject: payload.subject,
-        message: payload.message
-      }).toString();
+      const formData = new FormData(form);
+      formData.set('form-name', 'contact');
 
       const res = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encoded
-      });
-      return res.ok;
-    } catch {
-      return false;
-    }
-  };
-
-  const sendViaFormSubmit = async (payload) => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
-
-    try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          name: payload.name,
-          email: payload.email,
-          subject: payload.subject,
-          message: payload.message,
-          _subject: `[Portfolio] ${payload.subject} — from ${payload.name}`,
-          _replyto: payload.email,
-          _template: 'table',
-          _captcha: 'false'
-        }),
+        body: new URLSearchParams(formData).toString(),
         signal: controller.signal
       });
       clearTimeout(timer);
-
-      if (!res.ok) return false;
-      const data = await res.json();
-      return data.success === 'true' || data.success === true;
+      return res.ok;
     } catch {
       clearTimeout(timer);
       return false;
@@ -771,16 +738,10 @@ function initContactForm() {
     };
 
     setLoading(true);
-
-    // Dispatch to FormSubmit (direct email) and Netlify Forms (dashboard archive when deployed)
-    const [formSubmitOk, netlifyOk] = await Promise.all([
-      sendViaFormSubmit(payload),
-      sendViaNetlifyForms(payload)
-    ]);
-
+    const netlifyOk = await sendViaNetlifyForms();
     setLoading(false);
 
-    if (formSubmitOk || netlifyOk) {
+    if (netlifyOk) {
       formContainer.style.display = 'none';
       if (successSummary) {
         successSummary.textContent = `Thanks, ${payload.name}! Your message regarding "${payload.subject}" has been sent to Catalin. Expect a reply at ${payload.email} soon.`;
