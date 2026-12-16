@@ -26,7 +26,11 @@ function initTheme() {
 
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // Storage may be unavailable in strict privacy modes
+    }
 
     if (themeIcon) {
       themeIcon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
@@ -413,6 +417,28 @@ function initProjectModal() {
 
   let lastTrigger = null;
 
+  const createActionLink = (href, className, iconClass, label) => {
+    const link = document.createElement('a');
+    try {
+      const parsed = new URL(href);
+      if (parsed.protocol !== 'https:') return null;
+      link.href = parsed.href;
+    } catch {
+      return null;
+    }
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = className;
+
+    const icon = document.createElement('i');
+    icon.className = iconClass;
+    icon.setAttribute('aria-hidden', 'true');
+    const span = document.createElement('span');
+    span.textContent = label;
+    link.append(icon, span);
+    return link;
+  };
+
   const openModal = (projectId, triggerEl) => {
     const project = PROJECT_DETAILS[projectId];
     if (!project) return;
@@ -425,18 +451,19 @@ function initProjectModal() {
     modalTitle.textContent = project.title;
     modalDesc.textContent = project.description;
 
-    modalHighlights.innerHTML = '';
+    modalHighlights.replaceChildren();
     project.highlights.forEach((item) => {
       const li = document.createElement('li');
       const icon = document.createElement('i');
       icon.className = 'fa-solid fa-circle-check';
+      icon.setAttribute('aria-hidden', 'true');
       const span = document.createElement('span');
       span.textContent = item;
       li.append(icon, span);
       modalHighlights.appendChild(li);
     });
 
-    modalTech.innerHTML = '';
+    modalTech.replaceChildren();
     project.tech.forEach((tag) => {
       const span = document.createElement('span');
       span.className = 'tech-tag';
@@ -444,23 +471,23 @@ function initProjectModal() {
       modalTech.appendChild(span);
     });
 
-    modalActions.innerHTML = '';
-    const repoLink = document.createElement('a');
-    repoLink.href = project.repoUrl;
-    repoLink.target = '_blank';
-    repoLink.rel = 'noopener noreferrer';
-    repoLink.className = 'btn btn--primary';
-    repoLink.innerHTML = '<i class="fa-brands fa-github"></i><span>View Source on GitHub</span>';
-    modalActions.appendChild(repoLink);
+    modalActions.replaceChildren();
+    const repoLink = createActionLink(
+      project.repoUrl,
+      'btn btn--primary',
+      'fa-brands fa-github',
+      'View Source on GitHub'
+    );
+    if (repoLink) modalActions.appendChild(repoLink);
 
     if (project.demoUrl) {
-      const demoLink = document.createElement('a');
-      demoLink.href = project.demoUrl;
-      demoLink.target = '_blank';
-      demoLink.rel = 'noopener noreferrer';
-      demoLink.className = 'btn btn--secondary';
-      demoLink.innerHTML = '<i class="fa-brands fa-youtube"></i><span>Watch Video Demo</span>';
-      modalActions.appendChild(demoLink);
+      const demoLink = createActionLink(
+        project.demoUrl,
+        'btn btn--secondary',
+        'fa-brands fa-youtube',
+        'Watch Video Demo'
+      );
+      if (demoLink) modalActions.appendChild(demoLink);
     }
 
     modal.classList.add('is-open');
@@ -535,13 +562,22 @@ function initCopyEmail() {
       document.body.removeChild(temp);
     }
 
+    const setCopyButtonContent = (iconClass, text) => {
+      const icon = document.createElement('i');
+      icon.className = iconClass;
+      icon.setAttribute('aria-hidden', 'true');
+      const span = document.createElement('span');
+      span.textContent = text;
+      btn.replaceChildren(icon, span);
+    };
+
     btn.classList.add('is-copied');
-    btn.innerHTML = '<i class="fa-solid fa-check"></i><span>Copied</span>';
+    setCopyButtonContent('fa-solid fa-check', 'Copied');
     showToast('Email copied: scatalin800@gmail.com');
 
     setTimeout(() => {
       btn.classList.remove('is-copied');
-      btn.innerHTML = '<i class="fa-regular fa-copy"></i><span>Copy</span>';
+      setCopyButtonContent('fa-regular fa-copy', 'Copy');
     }, 2400);
   });
 }
@@ -571,6 +607,16 @@ function initContactForm() {
 
   const TARGET_EMAIL = 'scatalin800@gmail.com';
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const CONTROL_CHARS_REGEX = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+  const FORM_LOADED_AT = Date.now();
+  const COOLDOWN_MS = 30000;
+  const COOLDOWN_KEY = 'portfolio-last-submit';
+
+  const sanitizeText = (value, maxLen) =>
+    String(value || '')
+      .replace(CONTROL_CHARS_REGEX, '')
+      .trim()
+      .slice(0, maxLen);
 
   // Quick topic selection
   topicChips.forEach((chip) => {
@@ -642,7 +688,24 @@ function initContactForm() {
 
   const hideErrorBanner = () => {
     errorBanner.classList.remove('is-visible');
-    errorBanner.innerHTML = '';
+    errorBanner.replaceChildren();
+  };
+
+  const showSimpleError = (titleText, descText) => {
+    const wrapper = document.createElement('div');
+    const strong = document.createElement('strong');
+    const warnIcon = document.createElement('i');
+    warnIcon.className = 'fa-solid fa-triangle-exclamation';
+    warnIcon.setAttribute('aria-hidden', 'true');
+    strong.append(warnIcon, document.createTextNode(` ${titleText}`));
+
+    const desc = document.createElement('p');
+    desc.className = 'form-status__desc';
+    desc.textContent = descText;
+
+    wrapper.append(strong, desc);
+    errorBanner.replaceChildren(wrapper);
+    errorBanner.classList.add('is-visible');
   };
 
   const showFallbackError = (payload) => {
@@ -652,54 +715,76 @@ function initContactForm() {
     );
     const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
-    errorBanner.innerHTML = `
-      <div>
-        <strong><i class="fa-solid fa-triangle-exclamation"></i> Could not reach the mail relay right now.</strong>
-        <p style="margin-top: 0.35rem; color: var(--text-secondary);">
-          You can send your pre-filled message immediately via your email app or copy it to clipboard.
-        </p>
-        <div class="form-status__actions">
-          <a href="${mailtoHref}" class="btn btn--primary btn--sm">
-            <i class="fa-solid fa-envelope-open-text"></i> Open Pre-Filled Email
-          </a>
-          <button type="button" class="btn btn--secondary btn--sm" id="copyDraftBtn">
-            <i class="fa-regular fa-copy"></i> Copy Message
-          </button>
-        </div>
-      </div>
-    `;
-    errorBanner.classList.add('is-visible');
+    const wrapper = document.createElement('div');
 
-    const copyDraftBtn = document.getElementById('copyDraftBtn');
-    if (copyDraftBtn) {
-      copyDraftBtn.addEventListener('click', async () => {
-        const draft = `To: ${TARGET_EMAIL}\nSubject: ${payload.subject}\nFrom: ${payload.name} <${payload.email}>\n\n${payload.message}`;
-        try {
-          await navigator.clipboard.writeText(draft);
-          showToast('Message draft copied to clipboard!');
-        } catch {
-          showToast('Please select and copy your message manually.');
-        }
-      });
-    }
+    const strong = document.createElement('strong');
+    const warnIcon = document.createElement('i');
+    warnIcon.className = 'fa-solid fa-triangle-exclamation';
+    warnIcon.setAttribute('aria-hidden', 'true');
+    strong.append(warnIcon, document.createTextNode(' Could not reach the mail service right now.'));
+
+    const desc = document.createElement('p');
+    desc.className = 'form-status__desc';
+    desc.textContent =
+      'You can send your pre-filled message immediately via your email app or copy it to clipboard.';
+
+    const actions = document.createElement('div');
+    actions.className = 'form-status__actions';
+
+    const mailtoLink = document.createElement('a');
+    mailtoLink.href = mailtoHref;
+    mailtoLink.className = 'btn btn--primary btn--sm';
+    const mailIcon = document.createElement('i');
+    mailIcon.className = 'fa-solid fa-envelope-open-text';
+    mailIcon.setAttribute('aria-hidden', 'true');
+    mailtoLink.append(mailIcon, document.createTextNode(' Open Pre-Filled Email'));
+
+    const copyDraftBtn = document.createElement('button');
+    copyDraftBtn.type = 'button';
+    copyDraftBtn.className = 'btn btn--secondary btn--sm';
+    const copyIcon = document.createElement('i');
+    copyIcon.className = 'fa-regular fa-copy';
+    copyIcon.setAttribute('aria-hidden', 'true');
+    copyDraftBtn.append(copyIcon, document.createTextNode(' Copy Message'));
+
+    copyDraftBtn.addEventListener('click', async () => {
+      const draft = `To: ${TARGET_EMAIL}\nSubject: ${payload.subject}\nFrom: ${payload.name} <${payload.email}>\n\n${payload.message}`;
+      try {
+        await navigator.clipboard.writeText(draft);
+        showToast('Message draft copied to clipboard!');
+      } catch {
+        showToast('Please select and copy your message manually.');
+      }
+    });
+
+    actions.append(mailtoLink, copyDraftBtn);
+    wrapper.append(strong, desc, actions);
+    errorBanner.replaceChildren(wrapper);
+    errorBanner.classList.add('is-visible');
   };
 
   const isLocalhost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
-  const sendViaNetlifyForms = async () => {
+  const sendViaNetlifyForms = async (payload) => {
     if (isLocalhost) return false;
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
 
     try {
-      const formData = new FormData(form);
-      formData.set('form-name', 'contact');
+      const encoded = new URLSearchParams({
+        'form-name': 'contact',
+        'bot-field': '',
+        name: payload.name,
+        email: payload.email,
+        subject: payload.subject,
+        message: payload.message
+      }).toString();
 
       const res = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString(),
+        body: encoded,
         signal: controller.signal
       });
       clearTimeout(timer);
@@ -714,9 +799,28 @@ function initContactForm() {
     e.preventDefault();
     hideErrorBanner();
 
-    // Anti-spam honeypot check
+    // Anti-spam honeypot & instant bot-submission timing guard
     if (botField && botField.value.trim() !== '') {
       return;
+    }
+    if (Date.now() - FORM_LOADED_AT < 1500) {
+      showSimpleError('Please wait a moment.', 'Take a second to review your message before sending.');
+      return;
+    }
+
+    // Client-side rate limit cooldown (30s) to prevent accidental double-sends or abuse
+    try {
+      const lastSent = Number(sessionStorage.getItem(COOLDOWN_KEY) || 0);
+      const remaining = Math.ceil((COOLDOWN_MS - (Date.now() - lastSent)) / 1000);
+      if (lastSent > 0 && remaining > 0) {
+        showSimpleError(
+          'Please wait before sending another message.',
+          `You can submit another message in ${remaining} seconds.`
+        );
+        return;
+      }
+    } catch {
+      // sessionStorage may be disabled in strict privacy modes
     }
 
     const vName = validateField(nameInput);
@@ -731,18 +835,23 @@ function initContactForm() {
     }
 
     const payload = {
-      name: nameInput.value.trim(),
-      email: emailInput.value.trim(),
-      subject: subjectInput.value.trim(),
-      message: messageInput.value.trim()
+      name: sanitizeText(nameInput.value, 100),
+      email: sanitizeText(emailInput.value, 150),
+      subject: sanitizeText(subjectInput.value, 160),
+      message: sanitizeText(messageInput.value, 2000)
     };
 
     setLoading(true);
-    const netlifyOk = await sendViaNetlifyForms();
+    const netlifyOk = await sendViaNetlifyForms(payload);
     setLoading(false);
 
     if (netlifyOk) {
-      formContainer.style.display = 'none';
+      try {
+        sessionStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+      } catch {
+        // ignore storage errors
+      }
+      formContainer.classList.add('is-hidden-panel');
       if (successSummary) {
         successSummary.textContent = `Thanks, ${payload.name}! Your message regarding "${payload.subject}" has been sent to Catalin. Expect a reply at ${payload.email} soon.`;
       }
@@ -766,7 +875,7 @@ function initContactForm() {
       });
       hideErrorBanner();
       successPanel.classList.remove('is-visible');
-      formContainer.style.display = '';
+      formContainer.classList.remove('is-hidden-panel');
       nameInput.focus();
     });
   }

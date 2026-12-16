@@ -2170,6 +2170,19 @@ textarea.form-input {
   }
 }
 
+.ext-icon {
+  font-size: 0.72rem;
+}
+
+.form-status__desc {
+  margin-top: 0.35rem;
+  color: var(--text-secondary);
+}
+
+.is-hidden-panel {
+  display: none;
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   html {

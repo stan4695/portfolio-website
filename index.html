@@ -16,30 +16,23 @@
 
   <title>Catalin Stan • Portfolio</title>
 
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='26' fill='url(%23g)'%3ECS%3C/text%3E%3C/svg%3E">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-  <!-- Icons: Font Awesome 6 & Devicon -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <!-- Icons: Font Awesome 6 & Devicon (pinned with Subresource Integrity) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" integrity="sha384-DjehTlU5SubGD1zUGe78SkwLgw+q2y9DXnmy3EaDbXA9nvFMPW3LP5verNrWr9rW" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="styles/main.css">
 
-  <!-- Prevent theme flash on load -->
-  <script>
-    (function () {
-      const saved = localStorage.getItem('portfolio-theme');
-      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      const theme = saved || (prefersLight ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <!-- External theme bootstrap (no inline scripts for strict CSP) -->
+  <script src="scripts/theme-init.js"></script>
 </head>
 <body>
   <!-- Scroll Progress Indicator -->
@@ -711,7 +704,7 @@
                 <h4 class="timeline-item__role">Contestant &amp; Product Presenter</h4>
                 <a href="http://www.electronica.pub.ro/images/continut/evenimente/concursuri/ses_student/2023/Sesiune_comunicari_04-4_UPB_ETTI_2023.pdf" target="_blank" rel="noopener noreferrer" class="timeline-item__org">
                   Student Scientific Communications Session &bull; UPB ETTI
-                  <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i>
+                  <i class="fa-solid fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i>
                 </a>
                 <ul class="timeline-item__list">
                   <li>Collaborated in a four-member team to conceptualize and architect a smart trip-planning application.</li>
@@ -728,7 +721,7 @@
                 <h4 class="timeline-item__role">Robochallenge Volunteer &mdash; Social Media Responsible</h4>
                 <a href="https://lsebucuresti.org/" target="_blank" rel="noopener noreferrer" class="timeline-item__org">
                   League of Electronics Students (LSE)
-                  <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.72rem;"></i>
+                  <i class="fa-solid fa-arrow-up-right-from-square ext-icon" aria-hidden="true"></i>
                 </a>
                 <ul class="timeline-item__list">
                   <li>Produced engaging posts, stories, and reels spotlighting international robotics teams, robots, and arena battles.</li>
@@ -919,7 +912,7 @@
 
               <form id="contactForm" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
                 <input type="hidden" name="form-name" value="contact">
-                <p class="hp-field">
+                <p class="hp-field" aria-hidden="true">
                   <label>Don't fill this out if you're human: <input name="bot-field" id="botField" tabindex="-1" autocomplete="off"></label>
                 </p>
 
