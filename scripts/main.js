@@ -24,7 +24,7 @@ const TRANSLATIONS = {
     'hero.status': 'Bucharest, Romania • Open to collaborations & opportunities',
     'hero.greeting': "Hi, I'm",
     'hero.description':
-      'Electronics & Telecommunications engineer from ETTI Bucharest building practical software across Android (Kotlin), AI Computer Vision, Embedded & IoT systems, Networking, and Cybersecurity.',
+      'Electronics & Telecommunications engineer from **ETTI Bucharest** building practical software across **Android (Kotlin)**, **AI Computer Vision**, **Embedded & IoT**, **Networking**, and **Cybersecurity**.',
     'hero.ctaProjects': 'Explore Projects',
     'hero.ctaContact': 'Get in Touch',
     'hero.findMe': 'Find me on',
@@ -38,11 +38,11 @@ const TRANSLATIONS = {
     'about.subtitle':
       'From microcontroller sensors, networking, and cybersecurity to native Android apps powered by deep learning.',
     'about.p1':
-      "I'm Stan Cătălin-Ionel, an engineer trained at the Faculty of Electronics, Telecommunications, and Information Technology (ETTI) in Bucharest, with a strong passion for software development, mobile applications, embedded systems, networking, and cybersecurity.",
+      "I'm **Stan Cătălin-Ionel**, an engineer trained at the **Faculty of Electronics, Telecommunications, and Information Technology (ETTI)** in Bucharest, with a strong passion for **software development**, **mobile apps**, **embedded systems**, **networking**, and **cybersecurity**.",
     'about.p2':
-      'Fascinated by technology from a young age, I love turning real-world problems into complete, secure, and reliable systems — whether that means training a real-time YOLOv10 computer vision model to assist visually impaired pedestrians, crafting a native Jetpack Compose parking assistant with Bluetooth automation, hardening web & network architectures, or building autonomous ESP32 and robotics hardware.',
+      'Fascinated by technology from a young age, I enjoy turning real-world problems into complete, secure, and reliable systems — from training a real-time **YOLOv10** computer vision model for visually impaired pedestrians and crafting a native **Jetpack Compose** parking assistant, to hardening **web & network architectures** and building autonomous **ESP32** hardware.',
     'about.p3':
-      'Outside of engineering, code, and Capture The Flag security challenges, I enjoy photography — bringing the same eye for composition, precision, and detail into every product I build.',
+      'Outside of engineering, code, and **Capture The Flag (CTF)** security challenges, I enjoy **photography** — bringing the same eye for composition, precision, and detail into every project I build.',
     'about.tagMobile': 'Mobile Engineering',
     'about.tagCyber': 'Cybersecurity & CTF',
     'about.tagAI': 'Computer Vision & AI',
@@ -51,13 +51,13 @@ const TRANSLATIONS = {
     'about.tagPhoto': 'Photography',
     'about.pillar1Title': 'Native Android & AI Systems',
     'about.pillar1Desc':
-      'Building offline-first Kotlin & Jetpack Compose apps integrating on-device TFLite vision models, hardware sensors, CameraX, and Room databases.',
+      'Building offline-first **Kotlin & Jetpack Compose** apps integrating on-device **TFLite** vision models, hardware sensors, **CameraX**, and **Room** databases.',
     'about.pillar2Title': 'Networking & Cybersecurity',
     'about.pillar2Desc':
-      'Completed all three CCNA curriculum modules (CCNA 1–3) with hands-on CTF problem-solving, secure authentication design, and defense-in-depth web hardening.',
+      'Completed all three **CCNA modules (CCNA 1–3)** with hands-on **CTF** problem-solving, secure authentication design, and defense-in-depth web hardening.',
     'about.pillar3Title': 'Embedded Hardware, IoT & Web',
     'about.pillar3Desc':
-      'Designing real-time C++ firmware for ESP32 and Intel Galileo robots alongside structured Java/JSP, JavaFX, and MySQL web & desktop systems.',
+      'Designing real-time **C++** firmware for **ESP32** and **Intel Galileo** robots alongside structured **Java/JSP**, **JavaFX**, and **MySQL** web & desktop systems.',
     'skills.eyebrow': 'Capabilities',
     'skills.title': 'Tech Stack & Core Skills',
     'skills.subtitle':
@@ -136,8 +136,8 @@ const TRANSLATIONS = {
     'edu.ettiRole': 'B.Sc. in Technologies & Telecommunication Systems (TST)',
     'edu.ettiOrg': 'Faculty of Electronics, Telecommunications & IT (ETTI • UPB)',
     'edu.etti1':
-      "Bachelor's Thesis: AINavAssist — real-time YOLOv10n & ESP32 assistive navigation system for visually impaired users.",
-    'edu.etti2': 'Focused on network architectures, microprocessors, embedded systems, and software engineering.',
+      "**Bachelor's Thesis:** **AINavAssist** — real-time **YOLOv10n & ESP32** assistive navigation system for visually impaired users.",
+    'edu.etti2': 'Focused on **network architectures**, **microprocessors**, **embedded systems**, and **software engineering**.',
     'edu.viewCourses': 'View Relevant Coursework & Grades',
     'edu.c1': 'Microprocessor Architecture',
     'edu.c2': 'Basics of Operating Systems & Virtualization',
@@ -149,7 +149,7 @@ const TRANSLATIONS = {
     'edu.ccnaDate': 'Nov 2023 — 2024',
     'edu.ccnaRole': 'CCNA 1, CCNA 2 & CCNA 3 — Certificates of Completion',
     'edu.ccnaSummary':
-      'Completed all three Cisco Networking Academy CCNA curriculum modules (Certificates of Completion), covering routing, switching, wireless, network security, and automation.',
+      'Completed all three **Cisco Networking Academy** CCNA modules (**Certificates of Completion**), covering routing, switching, wireless, **network security**, and automation.',
     'edu.viewCcna': 'View Completed CCNA Modules (1, 2 & 3)',
     'edu.ccna1': 'Introduction to Networks (IPv4/IPv6, Subnetting, Ethernet, Cisco IOS)',
     'edu.ccna2': 'Switching, Routing, and Wireless Essentials (VLANs, STP, WLAN Security)',
@@ -164,7 +164,7 @@ const TRANSLATIONS = {
     'contact.subtitle':
       "Have an idea, an engineering role, or a project collaboration in mind? Drop a message below and I'll reply promptly.",
     'contact.lead':
-      "Whether you're looking for a developer passionate about Android, AI, embedded systems, networking, or cybersecurity — or simply want to connect and talk tech or photography — my inbox is always open.",
+      "Whether you're looking for a developer passionate about **Android**, **AI**, **embedded systems**, **networking**, or **cybersecurity** — or simply want to connect and talk tech or photography — my inbox is always open.",
     'contact.emailLabel': 'Direct Email',
     'contact.copy': 'Copy',
     'contact.copied': 'Copied',
@@ -215,129 +215,129 @@ const TRANSLATIONS = {
     'nav.projects': 'Proiecte',
     'nav.experience': 'Experiență',
     'nav.contact': 'Contact',
-    'nav.cta': 'Hai să vorbim',
+    'nav.cta': 'Scrie-mi',
     'mobile.about': 'Despre mine',
     'mobile.skills': 'Tehnologii & Competențe',
-    'mobile.projects': 'Proiecte selectate',
+    'mobile.projects': 'Proiecte',
     'mobile.experience': 'Experiență & Educație',
-    'mobile.contact': 'Contactează-mă',
-    'hero.status': 'București, România • Deschis pentru colaborări și oportunități',
+    'mobile.contact': 'Contact',
+    'hero.status': 'București, România • Deschis la colaborări și oportunități',
     'hero.greeting': 'Salut, sunt',
     'hero.description':
-      'Inginer format la ETTI București, pasionat de dezvoltare software, Android (Kotlin), AI & Computer Vision, sisteme Embedded & IoT, Rețelistică și Cybersecurity.',
-    'hero.ctaProjects': 'Explorează proiectele',
-    'hero.ctaContact': 'Trimite un mesaj',
+      'Inginer format la **ETTI București**, pasionat de **Android (Kotlin)**, **AI & Computer Vision**, **sisteme Embedded & IoT**, **Rețelistică** și **Cybersecurity**.',
+    'hero.ctaProjects': 'Vezi proiectele',
+    'hero.ctaContact': 'Contactează-mă',
     'hero.findMe': 'Mă găsești pe',
-    'metrics.projects': 'Proiecte inginerești',
+    'metrics.projects': 'Proiecte realizate',
     'metrics.etti': 'Electronică & Telecom',
     'metrics.ccna': 'Module finalizate',
-    'metrics.focusVal': 'Security-First',
+    'metrics.focusVal': 'Securitate & Cod',
     'metrics.focusLabel': 'Mobile • IoT • Cybersec',
     'about.eyebrow': 'Despre mine',
-    'about.title': 'Conectez hardware-ul, securitatea și software-ul intuitiv',
+    'about.title': 'De la hardware și rețelistică la aplicații sigure și utile',
     'about.subtitle':
-      'De la senzori pe microcontrolere, rețelistică și cybersecurity până la aplicații Android native cu deep learning.',
+      'Îmbin pasiunea pentru microcontrolere, rețele și cybersecurity cu dezvoltarea de aplicații Android și soluții AI.',
     'about.p1':
-      'Sunt Stan Cătălin-Ionel, absolvent al Facultății de Electronică, Telecomunicații și Tehnologia Informației (ETTI) din București, pasionat de programare, aplicații mobile, sisteme embedded, rețelistică și securitate cibernetică (cybersecurity).',
+      'Sunt **Stan Cătălin-Ionel**, absolvent al **Facultății de Electronică, Telecomunicații și Tehnologia Informației (ETTI)** din București, cu o pasiune puternică pentru **programare**, **aplicații mobile**, **sisteme embedded**, **rețelistică** și **cybersecurity**.',
     'about.p2':
-      'Fascinat de tehnologie încă din copilărie, îmi place să transform probleme reale în sisteme complete, sigure și fiabile — fie că antrenez un model YOLOv10 în timp real pentru asistarea persoanelor cu deficiențe de vedere, construiesc o aplicație nativă Jetpack Compose cu automatizare Bluetooth, securizez arhitecturi web și de rețea sau proiectez sisteme autonome cu ESP32 și robotică.',
+      'Fascinat de tehnologie încă din copilărie, îmi place să transform probleme concrete în sisteme complete și bine gândite — fie că antrenez un model **YOLOv10** în timp real pentru asistarea persoanelor cu deficiențe de vedere, construiesc o aplicație nativă **Jetpack Compose** cu automatizare Bluetooth, lucrez la **securitatea aplicațiilor și a rețelelor** sau dezvolt proiecte hardware cu **ESP32**.',
     'about.p3':
-      'În afara codului, ingineriei și competițiilor de securitate Capture The Flag, fotografia este hobby-ul meu preferat — aducând aceeași atenție la compoziție, claritate și detalii în fiecare proiect pe care îl dezvolt.',
-    'about.tagMobile': 'Dezvoltare Mobile',
+      'În afara proiectelor tehnice și a provocărilor de tip **Capture The Flag (CTF)**, **fotografia** este hobby-ul meu preferat — o pasiune care mă ajută să aduc același simț al detaliului și al compoziției în fiecare interfață pe care o creez.',
+    'about.tagMobile': 'Aplicații Mobile',
     'about.tagCyber': 'Cybersecurity & CTF',
     'about.tagAI': 'Computer Vision & AI',
     'about.tagEmbedded': 'Embedded & IoT',
     'about.tagNet': 'Rețelistică',
     'about.tagPhoto': 'Fotografie',
-    'about.pillar1Title': 'Android Nativ & Sisteme AI',
+    'about.pillar1Title': 'Android Nativ & AI',
     'about.pillar1Desc':
-      'Construiesc aplicații Kotlin & Jetpack Compose offline-first, integrând modele TFLite on-device, senzori hardware, CameraX și baze de date Room.',
+      'Dezvolt aplicații **Kotlin & Jetpack Compose** offline-first, integrând modele **TFLite** direct pe dispozitiv, senzori hardware, **CameraX** și baze de date **Room**.',
     'about.pillar2Title': 'Rețelistică & Cybersecurity',
     'about.pillar2Desc':
-      'Am finalizat toate cele 3 module CCNA (CCNA 1–3, Certificate of Completion) și îmbin experiența practică de CTF cu autentificare sigură și security hardening.',
-    'about.pillar3Title': 'Hardware Embedded, IoT & Web',
+      'Am parcurs toate cele 3 module **CCNA (CCNA 1–3)** și îmbin experiența practică din competiții **CTF** cu bune practici de autentificare și securizare web.',
+    'about.pillar3Title': 'Embedded, IoT & Web',
     'about.pillar3Desc':
-      'Proiectez firmware C++ în timp real pentru ESP32 și roboți autonomi Intel Galileo, alături de aplicații web și desktop structurate în Java/JSP, JavaFX și MySQL.',
-    'skills.eyebrow': 'Capabilități',
+      'Scriu firmware **C++** pentru **ESP32** și platforme robotice **Intel Galileo**, alături de aplicații web și desktop în **Java/JSP**, **JavaFX** și **MySQL**.',
+    'skills.eyebrow': 'Tehnologii',
     'skills.title': 'Tehnologii & Competențe',
     'skills.subtitle':
-      'Tehnologiile, practicile de securitate și instrumentele pe care le folosesc pentru a proiecta și livra proiecte software și hardware solide.',
+      'Limbajele, framework-urile și instrumentele cu care lucrez în proiectele mele software, de rețelistică și hardware.',
     'skills.catLanguages': 'Limbaje de programare',
     'skills.catMobile': 'Mobile & AI / Vision',
     'skills.catWeb': 'Web & Baze de date',
     'skills.catSecNet': 'Cybersecurity, Rețelistică & Embedded',
-    'skills.catSoft': 'Mentalitate inginerească & Soft Skills',
+    'skills.catSoft': 'Abilități personale (Soft Skills)',
     'skills.soft1': 'Rezolvarea problemelor',
-    'skills.soft2': 'Gândire critică',
+    'skills.soft2': 'Gândire analitică',
     'skills.soft3': 'Lucru în echipă',
     'skills.soft4': 'Atenție la detalii',
-    'skills.soft5': 'Autodisciplină',
-    'skills.soft6': 'Adaptabilitate rapidă',
+    'skills.soft5': 'Disciplină și organizare',
+    'skills.soft6': 'Adaptabilitate',
     'projects.eyebrow': 'Portofoliu',
-    'projects.title': 'Proiecte selectate',
+    'projects.title': 'Proiecte',
     'projects.subtitle':
-      'O selecție de aplicații mobile, AI, embedded IoT și web proiectate și dezvoltate de mine. Apasă pe orice proiect pentru detalii de arhitectură.',
-    'projects.filterAll': 'Toate proiectele',
+      'O selecție de proiecte mobile, AI, embedded IoT și web la care am lucrat. Apasă pe „Detalii” pentru o privire rapidă asupra arhitecturii.',
+    'projects.filterAll': 'Toate',
     'projects.filterMobile': 'Mobile & AI',
     'projects.filterEmbedded': 'Embedded & IoT',
     'projects.filterWeb': 'Web & Desktop',
     'projects.badgeFeatured': 'Recomandat',
-    'projects.badgeThesis': 'Lucrare de licență',
+    'projects.badgeThesis': 'Licență',
     'projects.btnDetails': 'Detalii',
     'projects.btnRepo': 'Cod GitHub',
-    'proj.parkmate.title': 'ParkMate — Asistent inteligent de parcare Android',
+    'proj.parkmate.title': 'ParkMate — Aplicație Android pentru locul de parcare',
     'proj.parkmate.desc':
-      'Aplicație nativă Kotlin & Jetpack Compose care salvează automat locul de parcare la deconectarea Bluetooth-ului mașinii, atașează poze adnotate CameraX cu cronometru de parcare și te ghidează înapoi cu o busolă live.',
-    'proj.ainavassist.title': 'AINavAssist — Sistem AI de navigare asistată',
+      'Aplicație nativă Kotlin & Jetpack Compose care salvează automat locul de parcare la deconectarea Bluetooth-ului din mașină, permite poze adnotate cu CameraX, timer de parcare cu plată și ghidare înapoi cu busola.',
+    'proj.ainavassist.title': 'AINavAssist — Sistem AI de detecție a obstacolelor',
     'proj.ainavassist.desc':
-      'Sistem Android de detecție a obstacolelor în timp real pentru persoane cu deficiențe de vedere, folosind un model YOLOv10n TFLite antrenat custom, senzori ultrasonici ESP32 prin Bluetooth și alerte vocale (TTS) + vibrații adaptive.',
+      'Aplicație Android creată pentru persoanele cu deficiențe de vedere: detectează obstacole în timp real cu un model YOLOv10n (TFLite), primește distanța prin Bluetooth de la un ESP32 și oferă alerte vocale + vibrații.',
     'proj.musicStore.title': 'Music Store Admin Web',
     'proj.musicStore.desc':
-      'Platformă web de administrare bazată pe roluri (JavaServer Pages & MySQL) pentru gestionarea albumelor, clienților și comenzilor, cu autentificare prin hash-uri de parole și sortare dinamică pe coloane.',
-    'proj.obstacle.title': 'Sistem autonom de detecție și evitare obstacole',
+      'Panou web de administrare în JavaServer Pages și MySQL pentru gestiunea albumelor, clienților și comenzilor, cu autentificare sigură (parole hash-uite), roluri de acces și sortare pe coloane.',
+    'proj.obstacle.title': 'Sistem autonom de evitare a obstacolelor',
     'proj.obstacle.desc':
-      'Vehicul robotic autonom controlat de o placă Intel Galileo Gen 2 și trei senzori ultrasonici HC-SR04, capabil să măsoare mediul în timp real și să ocolească dinamic obstacolele.',
+      'Robot autonom bazat pe Intel Galileo Gen 2 și trei senzori ultrasonici HC-SR04, care detectează obstacolele din jur și își ajustează direcția în timp real pentru a evita coliziunile.',
     'proj.esp32.title': 'ESP32 Wi-Fi & Bluetooth Bridge',
     'proj.esp32.desc':
-      'Firmware IoT dual-protocol pe ESP32 care preia date JSON structurate dintr-un REST API prin Wi-Fi și le transmite fiabil către o aplicație mobilă prin Bluetooth.',
-    'proj.crud.title': 'Aplicație Desktop CRUD Telecom',
+      'Proiect IoT pe ESP32 care preia date JSON dintr-un REST API prin Wi-Fi și le transmite în timp real către o aplicație mobilă prin Bluetooth.',
+    'proj.crud.title': 'Aplicație Desktop CRUD (JavaFX)',
     'proj.crud.desc':
-      'Aplicație desktop interactivă în JavaFX & FXML pentru administrarea relațiilor Many-to-Many în MySQL între abonați, companii de telefonie și abonamente, cu operații CRUD complete.',
+      'Aplicație desktop în JavaFX, FXML și MySQL pentru gestionarea unei relații Many-to-Many între abonați, operatori telecom și abonamente, cu toate operațiile CRUD.',
     'proj.webDb.title': 'Interfață Web pentru Baze de Date',
     'proj.webDb.desc':
-      'Interfață web server-side bazată pe JavaServer Pages, clase JavaBeans reutilizabile, Apache Tomcat 10 și MySQL pentru administrarea facilă a înregistrărilor relaționale.',
-    'exp.eyebrow': 'Parcurs',
+      'Interfață web construită cu JSP, JavaBeans, Apache Tomcat 10 și MySQL pentru vizualizarea și administrarea rapidă a datelor relaționale.',
+    'exp.eyebrow': 'Experiență',
     'exp.title': 'Experiență & Educație',
     'exp.subtitle':
-      'Baza academică, competițiile tehnice, cursurile de rețelistică și contribuțiile din comunitate care mi-au format parcursul ingineresc.',
+      'Studiile, concursurile tehnice, cursurile de rețelistică și activitățile de voluntariat care mi-au conturat parcursul.',
     'exp.colActivities': 'Activități & Competiții',
     'exp.colEdu': 'Educație & Cursuri',
     'loc.bucharest': 'București, RO',
     'exp.hackDate': 'Martie 2024',
     'exp.hackRole': 'Participant Hackathon — Secțiunea CTF',
     'exp.hack1':
-      'Am rezolvat provocări tehnice complexe și exerciții practice de securitate cibernetică în competiția Capture The Flag (CTF).',
+      'Rezolvarea de provocări tehnice și exerciții practice de securitate cibernetică în cadrul competiției Capture The Flag (CTF).',
     'exp.hack2':
-      'Am participat la workshop-uri susținute de Lucian Gruia și Horia Cucu despre eficiență în inginerie și recunoaștere vocală bazată pe AI.',
-    'exp.hack3': 'Am demonstrat rezolvare rapidă de probleme și lucru în echipă sub presiunea timpului.',
+      'Participare la workshop-uri susținute de Lucian Gruia și Horia Cucu despre eficiență și recunoaștere vocală cu AI.',
+    'exp.hack3': 'Rezolvarea rapidă a problemelor și colaborare eficientă în echipă sub presiunea timpului.',
     'exp.sessDate': 'Mai 2023',
-    'exp.sessRole': 'Participant & Prezentator Produs',
+    'exp.sessRole': 'Participant — Sesiunea de Comunicări Științifice',
     'exp.sessOrg': 'Sesiunea de Comunicări Științifice Studențești • UPB ETTI',
-    'exp.sess1': 'Am colaborat într-o echipă de patru studenți pentru a concepe arhitectura unei aplicații de planificare a călătoriilor.',
-    'exp.sess2': 'Am condus partea de mockup UI/UX și prezentarea vizuală a produsului.',
-    'exp.sess3': 'Am susținut prezentarea arhitecturii și beneficiilor aplicației în fața comisiei de evaluare.',
+    'exp.sess1': 'Colaborare într-o echipă de 4 studenți pentru conceperea unei aplicații inteligente de planificare a călătoriilor.',
+    'exp.sess2': 'Realizarea mockup-ului UI/UX și a prezentării vizuale a funcționalităților aplicației.',
+    'exp.sess3': 'Susținerea conceptului și a arhitecturii în fața comisiei de evaluare.',
     'exp.roboDate': 'Noiembrie 2022',
     'exp.roboRole': 'Voluntar Robochallenge — Responsabil Social Media',
     'exp.roboOrg': 'Liga Studenților Electroniști (LSE)',
     'exp.robo1':
-      'Am creat postări, story-uri și reels pentru a surprinde echipele internaționale de robotică, roboții și probele din arenă.',
-    'exp.robo2': 'Am coordonat alături de echipa media strategia de comunicare live pe parcursul evenimentului.',
-    'exp.robo3': 'Mi-am dezvoltat abilitățile de storytelling vizual, management de comunitate și analiză de date.',
+      'Crearea de postări, story-uri și reels cu echipele participante, roboții și momentele cheie din competiție.',
+    'exp.robo2': 'Implementarea strategiei de comunicare pe durata evenimentului alături de echipa media.',
+    'exp.robo3': 'Experiență practică în creare de conținut, comunicare și gestionarea comunității online.',
     'edu.ettiRole': 'Licență — Tehnologii și Sisteme de Telecomunicații (TST)',
     'edu.ettiOrg': 'Facultatea de Electronică, Telecomunicații și TI (ETTI • UPB)',
     'edu.etti1':
-      'Lucrare de licență: AINavAssist — sistem asistiv în timp real (YOLOv10n & ESP32) pentru persoane cu deficiențe de vedere.',
-    'edu.etti2': 'Accent pe arhitecturi de rețea, microprocesoare, sisteme embedded și inginerie software.',
+      '**Lucrare de licență:** **AINavAssist** — sistem asistiv în timp real (**YOLOv10n & ESP32**) pentru persoane cu deficiențe de vedere.',
+    'edu.etti2': 'Accent pe **arhitecturi de rețea**, **microprocesoare**, **sisteme embedded** și **programare**.',
     'edu.viewCourses': 'Vezi materiile relevante și notele',
     'edu.c1': 'Arhitectura microprocesoarelor',
     'edu.c2': 'Bazele sistemelor de operare și virtualizare',
@@ -349,35 +349,35 @@ const TRANSLATIONS = {
     'edu.ccnaDate': 'Nov 2023 — 2024',
     'edu.ccnaRole': 'CCNA 1, CCNA 2 & CCNA 3 — Certificate of Completion',
     'edu.ccnaSummary':
-      'Am finalizat toate cele trei module ale curriculei Cisco Networking Academy CCNA (Certificate of Completion), acoperind routing, switching, wireless, securitate de rețea și automatizare.',
-    'edu.viewCcna': 'Vezi modulele CCNA finalizate (1, 2 & 3)',
+      'Am finalizat toate cele 3 module **Cisco Networking Academy** (**Certificate of Completion**), acoperind routing, switching, wireless, **securitate de rețea** și automatizare.',
+    'edu.viewCcna': 'Vezi cele 3 module CCNA finalizate',
     'edu.ccna1': 'Introduction to Networks (IPv4/IPv6, Subnetting, Ethernet, Cisco IOS)',
     'edu.ccna2': 'Switching, Routing, and Wireless Essentials (VLAN, STP, Securitate WLAN)',
     'edu.ccna3': 'Enterprise Networking, Security, and Automation (OSPF, ACL, VPN, QoS)',
     'edu.completedBadge': 'Finalizat',
     'edu.hsRole': 'Matematică-Informatică',
     'edu.hsOrg': 'Colegiul Național „Constantin Cantacuzino”',
-    'edu.hs1': 'Bază solidă în algoritmică, structuri de date, C++ și matematică analitică.',
-    'contact.eyebrow': 'Contactează-mă',
-    'contact.titleStart': 'Hai să construim ceva',
-    'contact.titleAccent': 'valoros împreună',
+    'edu.hs1': 'Bază solidă în algoritmică, structuri de date, C++ și matematică.',
+    'contact.eyebrow': 'Contact',
+    'contact.titleStart': 'Hai să',
+    'contact.titleAccent': 'colaborăm',
     'contact.subtitle':
-      'Ai o idee, un rol în inginerie sau o propunere de colaborare? Trimite un mesaj mai jos și îți răspund cât mai curând.',
+      'Ai o idee de proiect, o oportunitate sau vrei pur și simplu să schimbăm câteva idei? Lasă-mi un mesaj mai jos.',
     'contact.lead':
-      'Fie că ești în căutarea unui dezvoltator pasionat de Android, AI, sisteme embedded, rețelistică sau cybersecurity — ori pur și simplu vrei să discutăm despre tehnologie sau fotografie — mă poți contacta oricând.',
+      'Fie că ești în căutarea cuiva pasionat de **Android**, **AI**, **sisteme embedded**, **rețelistică** sau **cybersecurity** — sau vrei doar să vorbim despre tehnologie ori fotografie — îmi poți scrie oricând.',
     'contact.emailLabel': 'Email direct',
     'contact.copy': 'Copiază',
     'contact.copied': 'Copiat',
     'contact.locLabel': 'Locație',
     'contact.locVal': 'București, România (EET / UTC+2)',
     'contact.respLabel': 'Timp de răspuns',
-    'contact.respVal': 'De obicei în maxim 24 de ore',
+    'contact.respVal': 'De obicei în sub 24 de ore',
     'contact.formTitle': 'Trimite un mesaj',
-    'contact.formSubtitle': 'Alege un subiect rapid sau scrie propriul tău subiect mai jos.',
+    'contact.formSubtitle': 'Alege rapid un subiect sau completează-l pe al tău mai jos.',
     'contact.topic1': 'Oportunitate de job',
     'contact.topic2': 'Colaborare proiect',
     'contact.topic3': 'Întrebare tehnică',
-    'contact.topic4': 'Doar un salut',
+    'contact.topic4': 'Alt subiect',
     'contact.fieldName': 'Nume complet',
     'contact.fieldEmail': 'Adresă de email',
     'contact.fieldSubject': 'Subiect',
@@ -385,21 +385,21 @@ const TRANSLATIONS = {
     'contact.phName': 'Alex Popescu',
     'contact.phEmail': 'alex@exemplu.ro',
     'contact.phSubject': 'ex. Colaborare Android / Cybersecurity',
-    'contact.phMessage': 'Spune-mi despre proiectul, rolul sau întrebarea ta...',
+    'contact.phMessage': 'Scrie-mi câteva detalii despre proiect, colaborare sau întrebarea ta...',
     'contact.errName': 'Te rog introdu numele tău (minim 2 caractere).',
     'contact.errEmail': 'Te rog introdu o adresă de email validă.',
-    'contact.errSubject': 'Te rog adaugă un subiect scurt (minim 3 caractere).',
+    'contact.errSubject': 'Te rog completează un subiect (minim 3 caractere).',
     'contact.errMessage': 'Te rog scrie un mesaj de minim 10 caractere.',
     'contact.submit': 'Trimite mesajul',
-    'contact.sending': 'Se trimite mesajul...',
+    'contact.sending': 'Se trimite...',
     'contact.privacy':
-      'Protejat de limitare server-side anti-spam (1 mesaj / 30 min). Emailul tău nu este niciodată partajat.',
-    'contact.successTitle': 'Mesaj trimis cu succes!',
+      'Protejat prin limitare pe server (1 mesaj / 30 min). Adresa ta de email nu este partajată.',
+    'contact.successTitle': 'Mesajul a fost trimis!',
     'contact.successDefault':
-      'Îți mulțumesc pentru mesaj! A fost livrat către Cătălin și vei primi un răspuns în curând.',
+      'Mulțumesc pentru mesaj! A ajuns la mine și îți voi răspunde cât mai curând.',
     'contact.sendAnother': 'Trimite alt mesaj',
-    'footer.tagline': 'Construit cu atenție la detalii în București.',
-    'modal.highlightsTitle': 'Arhitectură & Funcționalități cheie',
+    'footer.tagline': 'București, România.',
+    'modal.highlightsTitle': 'Arhitectură & Funcționalități',
     'modal.viewGithub': 'Vezi codul pe GitHub',
     'modal.watchDemo': 'Vezi demo video',
     'toast.emailCopied': 'Email copiat: scatalin800@gmail.com',
@@ -419,9 +419,9 @@ const ROLE_LISTS = {
   ],
   ro: [
     'Dezvoltator Android & Kotlin',
-    'Pasionat de Cybersecurity & Rețelistică',
-    'Builder AI & Computer Vision',
-    'Inginer Sisteme Embedded & IoT'
+    'Rețelistică & Cybersecurity',
+    'Pasionat de AI & Computer Vision',
+    'Sisteme Embedded & IoT'
   ]
 };
 
@@ -604,6 +604,28 @@ function initTheme() {
   }
 }
 
+/* Safe rich-text renderer supporting **bold** markers with zero innerHTML (100% XSS-safe) */
+function setRichText(el, text) {
+  if (!text.includes('**')) {
+    el.textContent = text;
+    return;
+  }
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const nodes = [];
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (!part) continue;
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      nodes.push(strong);
+    } else {
+      nodes.push(document.createTextNode(part));
+    }
+  }
+  el.replaceChildren(...nodes);
+}
+
 /* ---------- 2. Bilingual EN / RO Language Engine ---------- */
 function applyLanguage(lang, announce) {
   currentLang = lang === 'ro' ? 'ro' : 'en';
@@ -626,7 +648,7 @@ function applyLanguage(lang, announce) {
     const key = el.dataset.i18n;
     const translated = TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key];
     if (translated) {
-      el.textContent = translated;
+      setRichText(el, translated);
     }
   });
 
@@ -992,15 +1014,15 @@ const PROJECT_DETAILS = {
     },
     ro: {
       category: 'Aplicație Android Nativă • 2026',
-      title: 'ParkMate — Asistent inteligent de parcare Android',
+      title: 'ParkMate — Aplicație Android pentru locul de parcare',
       description:
-        'O aplicație Android nativă orientată spre confidențialitate, construită cu Kotlin, Jetpack Compose și Material 3, care elimină stresul regăsirii mașinii parcate în orașe aglomerate sau parcări subterane.',
+        'Aplicație Android nativă orientată spre confidențialitate, construită în Kotlin, Jetpack Compose și Material 3, gândită să elimine stresul regăsirii mașinii parcate în orașe aglomerate sau parcări supraetajate.',
       highlights: [
-        'Salvare automată a locului de parcare prin BluetoothDisconnectReceiver la oprirea motorului mașinii.',
-        'Hartă interactivă OpenStreetMap (osmdroid) cu traseu pietonal live și adresă geocodată invers — fără chei API proprietare.',
-        'Captură integrată CameraX și editor foto interactiv cu adnotări (săgeată, cerc, text) pentru etaje și stâlpi.',
-        'Cronometru pentru parcarea cu plată cu indicator circular Material 3 și notificări exacte AlarmManager cu 10 minute înainte de expirare.',
-        'Busolă pietonală live („Guide to Car”) cu fuziune de senzori Rotation Vector și localizare completă Engleză & Română.'
+        'Salvează automat locul de parcare prin BluetoothDisconnectReceiver în momentul opririi motorului.',
+        'Hartă interactivă OpenStreetMap (osmdroid) cu traseu pietonal live și adresă geocodată invers, fără chei API proprietare.',
+        'Captură foto CameraX și editor integrat pentru adnotări (săgeată, cerc, text) ca să marchezi etajul sau stâlpul.',
+        'Timer pentru parcarea cu plată cu indicator circular Material 3 și alerte exacte cu 10 minute înainte de expirare.',
+        'Busolă pietonală live („Guide to Car”) bazată pe senzori Rotation Vector și localizare completă Engleză & Română.'
       ]
     }
   },
@@ -1023,15 +1045,15 @@ const PROJECT_DETAILS = {
     },
     ro: {
       category: 'Lucrare de licență • AI & Android • 2025',
-      title: 'AINavAssist — Sistem AI de navigare asistată',
+      title: 'AINavAssist — Sistem AI de detecție a obstacolelor',
       description:
-        'Dezvoltat ca lucrare de licență la ETTI București pentru a ajuta persoanele cu deficiențe de vedere să se deplaseze mai sigur în mediul urban prin computer vision în timp real, telemetrie hardware de distanță și ghidare multimodală.',
+        'Proiect de licență dezvoltat la ETTI București pentru a sprijini persoanele cu deficiențe de vedere să se deplaseze mai sigur, combinând computer vision în timp real, senzori hardware de distanță și ghidare multimodală.',
       highlights: [
         'Model YOLOv10n antrenat custom și exportat în TensorFlow Lite pentru detecția on-device a băncilor, coșurilor, copacilor, gardurilor și stâlpilor.',
-        'Clasificare direcțională spațială a obstacolelor față de utilizator (stânga, dreapta sau înainte).',
-        'Telemetrie live de distanță transmisă prin Bluetooth de la senzori ultrasonici conectați la un ESP32.',
-        'Feedback multimodal care combină alerte vocale Android Text-to-Speech (TTS) cu vibrații haptice proporționale cu apropierea obstacolului.',
-        'Prag de confidență configurabil, opțiuni TTS/vibrații și accelerare GPU opțională.'
+        'Indică poziția obstacolelor față de utilizator (stânga, dreapta sau în față).',
+        'Primește distanța în timp real prin Bluetooth de la senzori ultrasonici conectați la un microcontroler ESP32.',
+        'Feedback multimodal: mesaje vocale Android Text-to-Speech (TTS) și vibrații variabile în funcție de distanța până la obstacol.',
+        'Prag de confidență reglabil, opțiuni pentru TTS/vibrații și accelerare GPU opțională.'
       ]
     }
   },
