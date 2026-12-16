@@ -609,7 +609,7 @@ function initContactForm() {
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const CONTROL_CHARS_REGEX = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
   const FORM_LOADED_AT = Date.now();
-  const COOLDOWN_MS = 30000;
+  const COOLDOWN_MS = 30 * 60 * 1000; // 30 minutes (mirrors server-side Edge Function limit)
   const COOLDOWN_KEY = 'portfolio-last-submit';
 
   const sanitizeText = (value, maxLen) =>
@@ -766,7 +766,7 @@ function initContactForm() {
   const isLocalhost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
   const sendViaNetlifyForms = async (payload) => {
-    if (isLocalhost) return false;
+    if (isLocalhost) return { ok: false, status: 0, data: null };
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
@@ -788,10 +788,22 @@ function initContactForm() {
         signal: controller.signal
       });
       clearTimeout(timer);
-      return res.ok;
+
+      let data = null;
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        try {
+          data = await res.json();
+        } catch {
+          data = null;
+        }
+      }
+
+      const retryAfterHeader = Number(res.headers.get('retry-after') || 0);
+      return { ok: res.ok, status: res.status, data, retryAfterHeader };
     } catch {
       clearTimeout(timer);
-      return false;
+      return { ok: false, status: 0, data: null, retryAfterHeader: 0 };
     }
   };
 
@@ -808,19 +820,20 @@ function initContactForm() {
       return;
     }
 
-    // Client-side rate limit cooldown (30s) to prevent accidental double-sends or abuse
+    // Friendly client-side hint (authoritative 30-minute limit is enforced server-side on Netlify Edge)
     try {
-      const lastSent = Number(sessionStorage.getItem(COOLDOWN_KEY) || 0);
-      const remaining = Math.ceil((COOLDOWN_MS - (Date.now() - lastSent)) / 1000);
-      if (lastSent > 0 && remaining > 0) {
+      const lastSent = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
+      const remainingMs = COOLDOWN_MS - (Date.now() - lastSent);
+      if (lastSent > 0 && remainingMs > 0) {
+        const mins = Math.ceil(remainingMs / 60000);
         showSimpleError(
-          'Please wait before sending another message.',
-          `You can submit another message in ${remaining} seconds.`
+          'Rate limit active (30-minute cooldown).',
+          `You have already sent a message recently. Please wait about ${mins} minute${mins === 1 ? '' : 's'} before sending another.`
         );
         return;
       }
     } catch {
-      // sessionStorage may be disabled in strict privacy modes
+      // localStorage may be disabled in strict privacy modes
     }
 
     const vName = validateField(nameInput);
@@ -842,12 +855,12 @@ function initContactForm() {
     };
 
     setLoading(true);
-    const netlifyOk = await sendViaNetlifyForms(payload);
+    const result = await sendViaNetlifyForms(payload);
     setLoading(false);
 
-    if (netlifyOk) {
+    if (result.ok) {
       try {
-        sessionStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+        localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
       } catch {
         // ignore storage errors
       }
@@ -857,6 +870,27 @@ function initContactForm() {
       }
       successPanel.classList.add('is-visible');
       showToast('Message delivered successfully!');
+    } else if (result.status === 429) {
+      const retrySeconds =
+        (result.data && Number(result.data.retryAfterSeconds)) ||
+        result.retryAfterHeader ||
+        1800;
+      const retryMinutes = Math.max(1, Math.ceil(retrySeconds / 60));
+      try {
+        const syntheticLastSent = Date.now() - Math.max(0, COOLDOWN_MS - retrySeconds * 1000);
+        localStorage.setItem(COOLDOWN_KEY, String(syntheticLastSent));
+      } catch {
+        // ignore storage errors
+      }
+      showSimpleError(
+        'Too many messages — 30-minute cooldown active.',
+        `For spam protection, only one message every 30 minutes is allowed. Please try again in ${retryMinutes} minute${retryMinutes === 1 ? '' : 's'}.`
+      );
+    } else if (result.status === 400 || result.status === 403 || result.status === 413) {
+      showSimpleError(
+        'Submission could not be accepted.',
+        (result.data && result.data.message) || 'Please review your inputs and try again.'
+      );
     } else {
       showFallbackError(payload);
     }
