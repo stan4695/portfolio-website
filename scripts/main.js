@@ -1,22 +1,569 @@
 /* ==========================================================================
    Catalin Stan — Portfolio Interactive Logic
-   Theme, Scroll-Spy, Animations, Project Filter & Modal, Functional Contact
+   Bilingual EN/RO, Procedural Low-Resource Live Gradient, Smooth Accordions,
+   Spotlight Micro-Interactions, Project Modal & Server-Protected Contact Form
    ========================================================================== */
 
 'use strict';
 
+/* ---------- Translation Dictionary (EN / RO) ---------- */
+const TRANSLATIONS = {
+  en: {
+    'page.title': 'Catalin Stan • Portfolio',
+    'nav.about': 'About',
+    'nav.skills': 'Skills',
+    'nav.projects': 'Projects',
+    'nav.experience': 'Experience',
+    'nav.contact': 'Contact',
+    'nav.cta': "Let's Talk",
+    'mobile.about': 'About Me',
+    'mobile.skills': 'Tech Stack & Skills',
+    'mobile.projects': 'Featured Projects',
+    'mobile.experience': 'Experience & Education',
+    'mobile.contact': 'Contact Me',
+    'hero.status': 'Bucharest, Romania • Open to collaborations & opportunities',
+    'hero.greeting': "Hi, I'm",
+    'hero.description':
+      'Electronics & Telecommunications engineer from ETTI Bucharest building practical software across Android (Kotlin), AI Computer Vision, Embedded & IoT systems, Networking, and Cybersecurity.',
+    'hero.ctaProjects': 'Explore Projects',
+    'hero.ctaContact': 'Get in Touch',
+    'hero.findMe': 'Find me on',
+    'metrics.projects': 'Engineering Projects',
+    'metrics.etti': 'Electronics & Telecom',
+    'metrics.ccna': 'Modules Completed',
+    'metrics.focusVal': 'Security-First',
+    'metrics.focusLabel': 'Mobile • IoT • Cybersec',
+    'about.eyebrow': 'About Me',
+    'about.title': 'Bridging hardware, security, and intuitive software',
+    'about.subtitle':
+      'From microcontroller sensors, networking, and cybersecurity to native Android apps powered by deep learning.',
+    'about.p1':
+      "I'm Stan Cătălin-Ionel, an engineer trained at the Faculty of Electronics, Telecommunications, and Information Technology (ETTI) in Bucharest, with a strong passion for software development, mobile applications, embedded systems, networking, and cybersecurity.",
+    'about.p2':
+      'Fascinated by technology from a young age, I love turning real-world problems into complete, secure, and reliable systems — whether that means training a real-time YOLOv10 computer vision model to assist visually impaired pedestrians, crafting a native Jetpack Compose parking assistant with Bluetooth automation, hardening web & network architectures, or building autonomous ESP32 and robotics hardware.',
+    'about.p3':
+      'Outside of engineering, code, and Capture The Flag security challenges, I enjoy photography — bringing the same eye for composition, precision, and detail into every product I build.',
+    'about.tagMobile': 'Mobile Engineering',
+    'about.tagCyber': 'Cybersecurity & CTF',
+    'about.tagAI': 'Computer Vision & AI',
+    'about.tagEmbedded': 'Embedded & IoT',
+    'about.tagNet': 'Networking',
+    'about.tagPhoto': 'Photography',
+    'about.pillar1Title': 'Native Android & AI Systems',
+    'about.pillar1Desc':
+      'Building offline-first Kotlin & Jetpack Compose apps integrating on-device TFLite vision models, hardware sensors, CameraX, and Room databases.',
+    'about.pillar2Title': 'Networking & Cybersecurity',
+    'about.pillar2Desc':
+      'Completed all three CCNA curriculum modules (CCNA 1–3) with hands-on CTF problem-solving, secure authentication design, and defense-in-depth web hardening.',
+    'about.pillar3Title': 'Embedded Hardware, IoT & Web',
+    'about.pillar3Desc':
+      'Designing real-time C++ firmware for ESP32 and Intel Galileo robots alongside structured Java/JSP, JavaFX, and MySQL web & desktop systems.',
+    'skills.eyebrow': 'Capabilities',
+    'skills.title': 'Tech Stack & Core Skills',
+    'skills.subtitle':
+      'Technologies, security practices, and engineering tools I use to design and ship reliable software and hardware projects.',
+    'skills.catLanguages': 'Programming Languages',
+    'skills.catMobile': 'Mobile & AI / Vision',
+    'skills.catWeb': 'Web & Databases',
+    'skills.catSecNet': 'Cybersecurity, Networking & Embedded',
+    'skills.catSoft': 'Engineering Mindset & Soft Skills',
+    'skills.soft1': 'Problem Solving',
+    'skills.soft2': 'Critical Thinking',
+    'skills.soft3': 'Teamwork & Collaboration',
+    'skills.soft4': 'Attention to Detail',
+    'skills.soft5': 'Self-Discipline',
+    'skills.soft6': 'Fast Adaptability',
+    'projects.eyebrow': 'Portfolio',
+    'projects.title': 'Featured Projects',
+    'projects.subtitle':
+      "A curated selection of mobile, AI, embedded IoT, and web applications I've designed and built. Click any project for architecture highlights.",
+    'projects.filterAll': 'All Projects',
+    'projects.filterMobile': 'Mobile & AI',
+    'projects.filterEmbedded': 'Embedded & IoT',
+    'projects.filterWeb': 'Web & Desktop',
+    'projects.badgeFeatured': 'Featured',
+    'projects.badgeThesis': "Bachelor's Thesis",
+    'projects.btnDetails': 'Details',
+    'projects.btnRepo': 'GitHub Repo',
+    'proj.parkmate.title': 'ParkMate — Smart Android Parking Assistant',
+    'proj.parkmate.desc':
+      'Native Kotlin & Jetpack Compose app that automatically remembers where you parked when car Bluetooth disconnects, pairs spots with annotated CameraX photos and paid parking timers, and guides you back via a live sensor compass.',
+    'proj.ainavassist.title': 'AINavAssist — AI Assistive Navigation System',
+    'proj.ainavassist.desc':
+      'Real-time obstacle detection Android system helping visually impaired individuals navigate safely using a custom-trained YOLOv10n TFLite model, ESP32 Bluetooth distance sensors, and multimodal voice (TTS) + adaptive haptic alerts.',
+    'proj.musicStore.title': 'Music Store Admin Web',
+    'proj.musicStore.desc':
+      'Role-based web administration platform built with JavaServer Pages and MySQL to manage album inventory, client accounts, and orders with hashed authentication and dynamic table sorting.',
+    'proj.obstacle.title': 'Obstacle Detection & Avoidance System',
+    'proj.obstacle.desc':
+      'Autonomous robotic vehicle controlled by an Intel Galileo Gen 2 board and three HC-SR04 ultrasonic sensors that measures surroundings in real time and dynamically steers away from collisions.',
+    'proj.esp32.title': 'ESP32 Wi-Fi & Bluetooth Bridge',
+    'proj.esp32.desc':
+      'Dual-protocol IoT firmware running on an ESP32 microcontroller that fetches structured JSON data from a remote REST API over Wi-Fi and relays it reliably to a companion mobile app via Bluetooth.',
+    'proj.crud.title': 'Telecom CRUD Management App',
+    'proj.crud.desc':
+      'Interactive JavaFX & FXML desktop application for managing Many-to-Many MySQL relationships between telecom subscribers, providers, and active subscriptions with full CRUD operations.',
+    'proj.webDb.title': 'Web Database Interface',
+    'proj.webDb.desc':
+      'Server-side database management web interface powered by JavaServer Pages, reusable JavaBeans data-access classes, Apache Tomcat 10, and MySQL for responsive relational record control.',
+    'exp.eyebrow': 'Background',
+    'exp.title': 'Experience & Education',
+    'exp.subtitle':
+      'Academic foundations, technical competitions, networking courses, and community contributions that shaped my engineering journey.',
+    'exp.colActivities': 'Activities & Competitions',
+    'exp.colEdu': 'Education & Courses',
+    'loc.bucharest': 'Bucharest, RO',
+    'exp.hackDate': 'March 2024',
+    'exp.hackRole': 'Hackathon Contestant — CTF Track',
+    'exp.hack1':
+      'Solved complex technical puzzles and practical cybersecurity challenges in the Capture The Flag (CTF) competition.',
+    'exp.hack2':
+      'Participated in expert-led workshops by Lucian Gruia and Horia Cucu covering engineering effectiveness and AI-based speech recognition.',
+    'exp.hack3': 'Demonstrated rapid problem-solving and teamwork under tight competitive deadlines.',
+    'exp.sessDate': 'May 2023',
+    'exp.sessRole': 'Contestant & Product Presenter',
+    'exp.sessOrg': 'Student Scientific Communications Session • UPB ETTI',
+    'exp.sess1': 'Collaborated in a four-member team to conceptualize and architect a smart trip-planning application.',
+    'exp.sess2': 'Led UI/UX mockup design and product storytelling to communicate user value clearly.',
+    'exp.sess3': 'Presented the architecture, features, and technical roadmap before a faculty judging panel.',
+    'exp.roboDate': 'November 2022',
+    'exp.roboRole': 'Robochallenge Volunteer — Social Media Responsible',
+    'exp.roboOrg': 'League of Electronics Students (LSE)',
+    'exp.robo1':
+      'Produced engaging posts, stories, and reels spotlighting international robotics teams, robots, and arena battles.',
+    'exp.robo2': 'Coordinated with the media team to execute a live multi-day event communication strategy.',
+    'exp.robo3': 'Strengthened skills in visual storytelling, community management, and audience analytics.',
+    'edu.ettiRole': 'B.Sc. in Technologies & Telecommunication Systems (TST)',
+    'edu.ettiOrg': 'Faculty of Electronics, Telecommunications & IT (ETTI • UPB)',
+    'edu.etti1':
+      "Bachelor's Thesis: AINavAssist — real-time YOLOv10n & ESP32 assistive navigation system for visually impaired users.",
+    'edu.etti2': 'Focused on network architectures, microprocessors, embedded systems, and software engineering.',
+    'edu.viewCourses': 'View Relevant Coursework & Grades',
+    'edu.c1': 'Microprocessor Architecture',
+    'edu.c2': 'Basics of Operating Systems & Virtualization',
+    'edu.c3': 'Project 1 — Electronic Devices & Circuits',
+    'edu.c4': 'Project 2 — Programmable Electronics',
+    'edu.c5': 'Network Architectures and Internet',
+    'edu.c6': 'Digital Integrated Circuits',
+    'edu.c7': 'Microcontrollers',
+    'edu.ccnaDate': 'Nov 2023 — 2024',
+    'edu.ccnaRole': 'CCNA 1, CCNA 2 & CCNA 3 — Certificates of Completion',
+    'edu.ccnaSummary':
+      'Completed all three Cisco Networking Academy CCNA curriculum modules (Certificates of Completion), covering routing, switching, wireless, network security, and automation.',
+    'edu.viewCcna': 'View Completed CCNA Modules (1, 2 & 3)',
+    'edu.ccna1': 'Introduction to Networks (IPv4/IPv6, Subnetting, Ethernet, Cisco IOS)',
+    'edu.ccna2': 'Switching, Routing, and Wireless Essentials (VLANs, STP, WLAN Security)',
+    'edu.ccna3': 'Enterprise Networking, Security, and Automation (OSPF, ACLs, VPN, QoS)',
+    'edu.completedBadge': 'Completed',
+    'edu.hsRole': 'Mathematics & Computer Science',
+    'edu.hsOrg': 'Constantin Cantacuzino National College',
+    'edu.hs1': 'Built a strong foundation in algorithms, data structures, C++, and analytical mathematics.',
+    'contact.eyebrow': 'Contact Me',
+    'contact.titleStart': "Let's build something",
+    'contact.titleAccent': 'great together',
+    'contact.subtitle':
+      "Have an idea, an engineering role, or a project collaboration in mind? Drop a message below and I'll reply promptly.",
+    'contact.lead':
+      "Whether you're looking for a developer passionate about Android, AI, embedded systems, networking, or cybersecurity — or simply want to connect and talk tech or photography — my inbox is always open.",
+    'contact.emailLabel': 'Direct Email',
+    'contact.copy': 'Copy',
+    'contact.copied': 'Copied',
+    'contact.locLabel': 'Location',
+    'contact.locVal': 'Bucharest, Romania (EET / UTC+2)',
+    'contact.respLabel': 'Typical Response',
+    'contact.respVal': 'Usually within 24 hours',
+    'contact.formTitle': 'Send a Message',
+    'contact.formSubtitle': 'Choose a quick topic or write your own subject below.',
+    'contact.topic1': 'Job Opportunity',
+    'contact.topic2': 'Project Collaboration',
+    'contact.topic3': 'Technical Inquiry',
+    'contact.topic4': 'Just Saying Hi',
+    'contact.fieldName': 'Full Name',
+    'contact.fieldEmail': 'Email Address',
+    'contact.fieldSubject': 'Subject',
+    'contact.fieldMessage': 'Message',
+    'contact.phName': 'Alex Popescu',
+    'contact.phEmail': 'alex@example.com',
+    'contact.phSubject': 'e.g. Android / Cybersecurity Collaboration',
+    'contact.phMessage': 'Tell me about your project, role, or question...',
+    'contact.errName': 'Please enter your name (at least 2 characters).',
+    'contact.errEmail': 'Please enter a valid email address.',
+    'contact.errSubject': 'Please add a short subject (at least 3 characters).',
+    'contact.errMessage': 'Please write a message of at least 10 characters.',
+    'contact.submit': 'Send Message',
+    'contact.sending': 'Sending Message...',
+    'contact.privacy':
+      'Protected by server-side anti-spam rate limiting (1 message / 30 min). Your email is never shared.',
+    'contact.successTitle': 'Message Sent Successfully!',
+    'contact.successDefault':
+      "Thank you for reaching out! Your message has been delivered to Catalin and you'll receive a response soon.",
+    'contact.sendAnother': 'Send Another Message',
+    'footer.tagline': 'Crafted with precision in Bucharest.',
+    'modal.highlightsTitle': 'Key Architecture & Features',
+    'modal.viewGithub': 'View Source on GitHub',
+    'modal.watchDemo': 'Watch Video Demo',
+    'toast.emailCopied': 'Email copied: scatalin800@gmail.com',
+    'toast.sent': 'Message delivered successfully!',
+    'toast.draftCopied': 'Message draft copied to clipboard!',
+    'toast.draftManual': 'Please select and copy your message manually.',
+    'toast.langSwitched': 'Language switched to English'
+  },
+  ro: {
+    'page.title': 'Catalin Stan • Portofoliu',
+    'nav.about': 'Despre',
+    'nav.skills': 'Competențe',
+    'nav.projects': 'Proiecte',
+    'nav.experience': 'Experiență',
+    'nav.contact': 'Contact',
+    'nav.cta': 'Hai să vorbim',
+    'mobile.about': 'Despre mine',
+    'mobile.skills': 'Tehnologii & Competențe',
+    'mobile.projects': 'Proiecte selectate',
+    'mobile.experience': 'Experiență & Educație',
+    'mobile.contact': 'Contactează-mă',
+    'hero.status': 'București, România • Deschis pentru colaborări și oportunități',
+    'hero.greeting': 'Salut, sunt',
+    'hero.description':
+      'Inginer format la ETTI București, pasionat de dezvoltare software, Android (Kotlin), AI & Computer Vision, sisteme Embedded & IoT, Rețelistică și Cybersecurity.',
+    'hero.ctaProjects': 'Explorează proiectele',
+    'hero.ctaContact': 'Trimite un mesaj',
+    'hero.findMe': 'Mă găsești pe',
+    'metrics.projects': 'Proiecte inginerești',
+    'metrics.etti': 'Electronică & Telecom',
+    'metrics.ccna': 'Module finalizate',
+    'metrics.focusVal': 'Security-First',
+    'metrics.focusLabel': 'Mobile • IoT • Cybersec',
+    'about.eyebrow': 'Despre mine',
+    'about.title': 'Conectez hardware-ul, securitatea și software-ul intuitiv',
+    'about.subtitle':
+      'De la senzori pe microcontrolere, rețelistică și cybersecurity până la aplicații Android native cu deep learning.',
+    'about.p1':
+      'Sunt Stan Cătălin-Ionel, absolvent al Facultății de Electronică, Telecomunicații și Tehnologia Informației (ETTI) din București, pasionat de programare, aplicații mobile, sisteme embedded, rețelistică și securitate cibernetică (cybersecurity).',
+    'about.p2':
+      'Fascinat de tehnologie încă din copilărie, îmi place să transform probleme reale în sisteme complete, sigure și fiabile — fie că antrenez un model YOLOv10 în timp real pentru asistarea persoanelor cu deficiențe de vedere, construiesc o aplicație nativă Jetpack Compose cu automatizare Bluetooth, securizez arhitecturi web și de rețea sau proiectez sisteme autonome cu ESP32 și robotică.',
+    'about.p3':
+      'În afara codului, ingineriei și competițiilor de securitate Capture The Flag, fotografia este hobby-ul meu preferat — aducând aceeași atenție la compoziție, claritate și detalii în fiecare proiect pe care îl dezvolt.',
+    'about.tagMobile': 'Dezvoltare Mobile',
+    'about.tagCyber': 'Cybersecurity & CTF',
+    'about.tagAI': 'Computer Vision & AI',
+    'about.tagEmbedded': 'Embedded & IoT',
+    'about.tagNet': 'Rețelistică',
+    'about.tagPhoto': 'Fotografie',
+    'about.pillar1Title': 'Android Nativ & Sisteme AI',
+    'about.pillar1Desc':
+      'Construiesc aplicații Kotlin & Jetpack Compose offline-first, integrând modele TFLite on-device, senzori hardware, CameraX și baze de date Room.',
+    'about.pillar2Title': 'Rețelistică & Cybersecurity',
+    'about.pillar2Desc':
+      'Am finalizat toate cele 3 module CCNA (CCNA 1–3, Certificate of Completion) și îmbin experiența practică de CTF cu autentificare sigură și security hardening.',
+    'about.pillar3Title': 'Hardware Embedded, IoT & Web',
+    'about.pillar3Desc':
+      'Proiectez firmware C++ în timp real pentru ESP32 și roboți autonomi Intel Galileo, alături de aplicații web și desktop structurate în Java/JSP, JavaFX și MySQL.',
+    'skills.eyebrow': 'Capabilități',
+    'skills.title': 'Tehnologii & Competențe',
+    'skills.subtitle':
+      'Tehnologiile, practicile de securitate și instrumentele pe care le folosesc pentru a proiecta și livra proiecte software și hardware solide.',
+    'skills.catLanguages': 'Limbaje de programare',
+    'skills.catMobile': 'Mobile & AI / Vision',
+    'skills.catWeb': 'Web & Baze de date',
+    'skills.catSecNet': 'Cybersecurity, Rețelistică & Embedded',
+    'skills.catSoft': 'Mentalitate inginerească & Soft Skills',
+    'skills.soft1': 'Rezolvarea problemelor',
+    'skills.soft2': 'Gândire critică',
+    'skills.soft3': 'Lucru în echipă',
+    'skills.soft4': 'Atenție la detalii',
+    'skills.soft5': 'Autodisciplină',
+    'skills.soft6': 'Adaptabilitate rapidă',
+    'projects.eyebrow': 'Portofoliu',
+    'projects.title': 'Proiecte selectate',
+    'projects.subtitle':
+      'O selecție de aplicații mobile, AI, embedded IoT și web proiectate și dezvoltate de mine. Apasă pe orice proiect pentru detalii de arhitectură.',
+    'projects.filterAll': 'Toate proiectele',
+    'projects.filterMobile': 'Mobile & AI',
+    'projects.filterEmbedded': 'Embedded & IoT',
+    'projects.filterWeb': 'Web & Desktop',
+    'projects.badgeFeatured': 'Recomandat',
+    'projects.badgeThesis': 'Lucrare de licență',
+    'projects.btnDetails': 'Detalii',
+    'projects.btnRepo': 'Cod GitHub',
+    'proj.parkmate.title': 'ParkMate — Asistent inteligent de parcare Android',
+    'proj.parkmate.desc':
+      'Aplicație nativă Kotlin & Jetpack Compose care salvează automat locul de parcare la deconectarea Bluetooth-ului mașinii, atașează poze adnotate CameraX cu cronometru de parcare și te ghidează înapoi cu o busolă live.',
+    'proj.ainavassist.title': 'AINavAssist — Sistem AI de navigare asistată',
+    'proj.ainavassist.desc':
+      'Sistem Android de detecție a obstacolelor în timp real pentru persoane cu deficiențe de vedere, folosind un model YOLOv10n TFLite antrenat custom, senzori ultrasonici ESP32 prin Bluetooth și alerte vocale (TTS) + vibrații adaptive.',
+    'proj.musicStore.title': 'Music Store Admin Web',
+    'proj.musicStore.desc':
+      'Platformă web de administrare bazată pe roluri (JavaServer Pages & MySQL) pentru gestionarea albumelor, clienților și comenzilor, cu autentificare prin hash-uri de parole și sortare dinamică pe coloane.',
+    'proj.obstacle.title': 'Sistem autonom de detecție și evitare obstacole',
+    'proj.obstacle.desc':
+      'Vehicul robotic autonom controlat de o placă Intel Galileo Gen 2 și trei senzori ultrasonici HC-SR04, capabil să măsoare mediul în timp real și să ocolească dinamic obstacolele.',
+    'proj.esp32.title': 'ESP32 Wi-Fi & Bluetooth Bridge',
+    'proj.esp32.desc':
+      'Firmware IoT dual-protocol pe ESP32 care preia date JSON structurate dintr-un REST API prin Wi-Fi și le transmite fiabil către o aplicație mobilă prin Bluetooth.',
+    'proj.crud.title': 'Aplicație Desktop CRUD Telecom',
+    'proj.crud.desc':
+      'Aplicație desktop interactivă în JavaFX & FXML pentru administrarea relațiilor Many-to-Many în MySQL între abonați, companii de telefonie și abonamente, cu operații CRUD complete.',
+    'proj.webDb.title': 'Interfață Web pentru Baze de Date',
+    'proj.webDb.desc':
+      'Interfață web server-side bazată pe JavaServer Pages, clase JavaBeans reutilizabile, Apache Tomcat 10 și MySQL pentru administrarea facilă a înregistrărilor relaționale.',
+    'exp.eyebrow': 'Parcurs',
+    'exp.title': 'Experiență & Educație',
+    'exp.subtitle':
+      'Baza academică, competițiile tehnice, cursurile de rețelistică și contribuțiile din comunitate care mi-au format parcursul ingineresc.',
+    'exp.colActivities': 'Activități & Competiții',
+    'exp.colEdu': 'Educație & Cursuri',
+    'loc.bucharest': 'București, RO',
+    'exp.hackDate': 'Martie 2024',
+    'exp.hackRole': 'Participant Hackathon — Secțiunea CTF',
+    'exp.hack1':
+      'Am rezolvat provocări tehnice complexe și exerciții practice de securitate cibernetică în competiția Capture The Flag (CTF).',
+    'exp.hack2':
+      'Am participat la workshop-uri susținute de Lucian Gruia și Horia Cucu despre eficiență în inginerie și recunoaștere vocală bazată pe AI.',
+    'exp.hack3': 'Am demonstrat rezolvare rapidă de probleme și lucru în echipă sub presiunea timpului.',
+    'exp.sessDate': 'Mai 2023',
+    'exp.sessRole': 'Participant & Prezentator Produs',
+    'exp.sessOrg': 'Sesiunea de Comunicări Științifice Studențești • UPB ETTI',
+    'exp.sess1': 'Am colaborat într-o echipă de patru studenți pentru a concepe arhitectura unei aplicații de planificare a călătoriilor.',
+    'exp.sess2': 'Am condus partea de mockup UI/UX și prezentarea vizuală a produsului.',
+    'exp.sess3': 'Am susținut prezentarea arhitecturii și beneficiilor aplicației în fața comisiei de evaluare.',
+    'exp.roboDate': 'Noiembrie 2022',
+    'exp.roboRole': 'Voluntar Robochallenge — Responsabil Social Media',
+    'exp.roboOrg': 'Liga Studenților Electroniști (LSE)',
+    'exp.robo1':
+      'Am creat postări, story-uri și reels pentru a surprinde echipele internaționale de robotică, roboții și probele din arenă.',
+    'exp.robo2': 'Am coordonat alături de echipa media strategia de comunicare live pe parcursul evenimentului.',
+    'exp.robo3': 'Mi-am dezvoltat abilitățile de storytelling vizual, management de comunitate și analiză de date.',
+    'edu.ettiRole': 'Licență — Tehnologii și Sisteme de Telecomunicații (TST)',
+    'edu.ettiOrg': 'Facultatea de Electronică, Telecomunicații și TI (ETTI • UPB)',
+    'edu.etti1':
+      'Lucrare de licență: AINavAssist — sistem asistiv în timp real (YOLOv10n & ESP32) pentru persoane cu deficiențe de vedere.',
+    'edu.etti2': 'Accent pe arhitecturi de rețea, microprocesoare, sisteme embedded și inginerie software.',
+    'edu.viewCourses': 'Vezi materiile relevante și notele',
+    'edu.c1': 'Arhitectura microprocesoarelor',
+    'edu.c2': 'Bazele sistemelor de operare și virtualizare',
+    'edu.c3': 'Proiect 1 — Dispozitive și circuite electronice',
+    'edu.c4': 'Proiect 2 — Electronică programabilă',
+    'edu.c5': 'Arhitecturi de rețea și Internet',
+    'edu.c6': 'Circuite integrate digitale',
+    'edu.c7': 'Microcontrolere',
+    'edu.ccnaDate': 'Nov 2023 — 2024',
+    'edu.ccnaRole': 'CCNA 1, CCNA 2 & CCNA 3 — Certificate of Completion',
+    'edu.ccnaSummary':
+      'Am finalizat toate cele trei module ale curriculei Cisco Networking Academy CCNA (Certificate of Completion), acoperind routing, switching, wireless, securitate de rețea și automatizare.',
+    'edu.viewCcna': 'Vezi modulele CCNA finalizate (1, 2 & 3)',
+    'edu.ccna1': 'Introduction to Networks (IPv4/IPv6, Subnetting, Ethernet, Cisco IOS)',
+    'edu.ccna2': 'Switching, Routing, and Wireless Essentials (VLAN, STP, Securitate WLAN)',
+    'edu.ccna3': 'Enterprise Networking, Security, and Automation (OSPF, ACL, VPN, QoS)',
+    'edu.completedBadge': 'Finalizat',
+    'edu.hsRole': 'Matematică-Informatică',
+    'edu.hsOrg': 'Colegiul Național „Constantin Cantacuzino”',
+    'edu.hs1': 'Bază solidă în algoritmică, structuri de date, C++ și matematică analitică.',
+    'contact.eyebrow': 'Contactează-mă',
+    'contact.titleStart': 'Hai să construim ceva',
+    'contact.titleAccent': 'valoros împreună',
+    'contact.subtitle':
+      'Ai o idee, un rol în inginerie sau o propunere de colaborare? Trimite un mesaj mai jos și îți răspund cât mai curând.',
+    'contact.lead':
+      'Fie că ești în căutarea unui dezvoltator pasionat de Android, AI, sisteme embedded, rețelistică sau cybersecurity — ori pur și simplu vrei să discutăm despre tehnologie sau fotografie — mă poți contacta oricând.',
+    'contact.emailLabel': 'Email direct',
+    'contact.copy': 'Copiază',
+    'contact.copied': 'Copiat',
+    'contact.locLabel': 'Locație',
+    'contact.locVal': 'București, România (EET / UTC+2)',
+    'contact.respLabel': 'Timp de răspuns',
+    'contact.respVal': 'De obicei în maxim 24 de ore',
+    'contact.formTitle': 'Trimite un mesaj',
+    'contact.formSubtitle': 'Alege un subiect rapid sau scrie propriul tău subiect mai jos.',
+    'contact.topic1': 'Oportunitate de job',
+    'contact.topic2': 'Colaborare proiect',
+    'contact.topic3': 'Întrebare tehnică',
+    'contact.topic4': 'Doar un salut',
+    'contact.fieldName': 'Nume complet',
+    'contact.fieldEmail': 'Adresă de email',
+    'contact.fieldSubject': 'Subiect',
+    'contact.fieldMessage': 'Mesaj',
+    'contact.phName': 'Alex Popescu',
+    'contact.phEmail': 'alex@exemplu.ro',
+    'contact.phSubject': 'ex. Colaborare Android / Cybersecurity',
+    'contact.phMessage': 'Spune-mi despre proiectul, rolul sau întrebarea ta...',
+    'contact.errName': 'Te rog introdu numele tău (minim 2 caractere).',
+    'contact.errEmail': 'Te rog introdu o adresă de email validă.',
+    'contact.errSubject': 'Te rog adaugă un subiect scurt (minim 3 caractere).',
+    'contact.errMessage': 'Te rog scrie un mesaj de minim 10 caractere.',
+    'contact.submit': 'Trimite mesajul',
+    'contact.sending': 'Se trimite mesajul...',
+    'contact.privacy':
+      'Protejat de limitare server-side anti-spam (1 mesaj / 30 min). Emailul tău nu este niciodată partajat.',
+    'contact.successTitle': 'Mesaj trimis cu succes!',
+    'contact.successDefault':
+      'Îți mulțumesc pentru mesaj! A fost livrat către Cătălin și vei primi un răspuns în curând.',
+    'contact.sendAnother': 'Trimite alt mesaj',
+    'footer.tagline': 'Construit cu atenție la detalii în București.',
+    'modal.highlightsTitle': 'Arhitectură & Funcționalități cheie',
+    'modal.viewGithub': 'Vezi codul pe GitHub',
+    'modal.watchDemo': 'Vezi demo video',
+    'toast.emailCopied': 'Email copiat: scatalin800@gmail.com',
+    'toast.sent': 'Mesaj trimis cu succes!',
+    'toast.draftCopied': 'Mesajul a fost copiat în clipboard!',
+    'toast.draftManual': 'Te rog selectează și copiază mesajul manual.',
+    'toast.langSwitched': 'Limba a fost schimbată în Română'
+  }
+};
+
+const ROLE_LISTS = {
+  en: [
+    'Android & Kotlin Developer',
+    'Cybersecurity & Networking Enthusiast',
+    'AI & Computer Vision Builder',
+    'Embedded Systems & IoT Engineer'
+  ],
+  ro: [
+    'Dezvoltator Android & Kotlin',
+    'Pasionat de Cybersecurity & Rețelistică',
+    'Builder AI & Computer Vision',
+    'Inginer Sisteme Embedded & IoT'
+  ]
+};
+
+let currentLang = document.documentElement.getAttribute('lang') === 'ro' ? 'ro' : 'en';
+let refreshRoleRotator = null;
+let refreshProjectsCount = null;
+
+function t(key) {
+  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initLiveGradientBackground();
   initTheme();
+  initLanguage();
   initNavigation();
   initScrollEffects();
   initRoleRotator();
   initScrollReveal();
+  initAccordions();
+  initSpotlightCards();
   initProjectFilters();
   initProjectModal();
   initCopyEmail();
   initContactForm();
   initCurrentYear();
 });
+
+/* ---------- 0. Dynamic Procedural Live Gradient Canvas (Ultra-Low Resource) ---------- */
+function initLiveGradientBackground() {
+  const canvas = document.getElementById('liveGradientCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return;
+
+  // Low internal resolution (160x90) scaled smoothly by GPU blur -> < 0.2ms per frame!
+  const W = 160;
+  const H = 90;
+  canvas.width = W;
+  canvas.height = H;
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const DARK_PALETTE = {
+    base: '#070b14',
+    orbs: [
+      { color: 'rgba(56, 189, 248, 0.34)', r: 58, ax: 0.25, ay: 0.3, sx: 0.23, sy: 0.17, px: 0.0, py: 0.4 },
+      { color: 'rgba(99, 102, 241, 0.36)', r: 64, ax: 0.72, ay: 0.65, sx: 0.19, sy: 0.25, px: 1.7, py: 0.9 },
+      { color: 'rgba(168, 85, 247, 0.22)', r: 52, ax: 0.55, ay: 0.24, sx: 0.15, sy: 0.21, px: 3.1, py: 2.2 },
+      { color: 'rgba(16, 185, 129, 0.18)', r: 48, ax: 0.3, ay: 0.78, sx: 0.21, sy: 0.14, px: 4.4, py: 1.3 }
+    ]
+  };
+
+  const LIGHT_PALETTE = {
+    base: '#f8fafc',
+    orbs: [
+      { color: 'rgba(56, 189, 248, 0.28)', r: 62, ax: 0.25, ay: 0.3, sx: 0.23, sy: 0.17, px: 0.0, py: 0.4 },
+      { color: 'rgba(129, 140, 248, 0.26)', r: 66, ax: 0.74, ay: 0.66, sx: 0.19, sy: 0.25, px: 1.7, py: 0.9 },
+      { color: 'rgba(192, 132, 252, 0.20)', r: 54, ax: 0.54, ay: 0.24, sx: 0.15, sy: 0.21, px: 3.1, py: 2.2 },
+      { color: 'rgba(52, 211, 153, 0.18)', r: 50, ax: 0.3, ay: 0.78, sx: 0.21, sy: 0.14, px: 4.4, py: 1.3 }
+    ]
+  };
+
+  let targetMouseX = 0.5;
+  let targetMouseY = 0.5;
+  let mouseX = 0.5;
+  let mouseY = 0.5;
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return;
+      targetMouseX = e.clientX / (window.innerWidth || 1);
+      targetMouseY = e.clientY / (window.innerHeight || 1);
+    },
+    { passive: true }
+  );
+
+  const renderFrame = (timeSec) => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const palette = isLight ? LIGHT_PALETTE : DARK_PALETTE;
+
+    mouseX += (targetMouseX - mouseX) * 0.04;
+    mouseY += (targetMouseY - mouseY) * 0.04;
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = palette.base;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.globalCompositeOperation = isLight ? 'source-over' : 'screen';
+
+    const offsetX = (mouseX - 0.5) * 14;
+    const offsetY = (mouseY - 0.5) * 10;
+
+    for (let i = 0; i < palette.orbs.length; i++) {
+      const o = palette.orbs[i];
+      const cx = (o.ax + Math.sin(timeSec * o.sx + o.px) * 0.2) * W + offsetX * (i % 2 === 0 ? 1 : -0.7);
+      const cy = (o.ay + Math.cos(timeSec * o.sy + o.py) * 0.22) * H + offsetY * (i % 2 === 0 ? 0.8 : -1);
+
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, o.r);
+      grad.addColorStop(0, o.color);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+    }
+  };
+
+  if (reducedMotion) {
+    renderFrame(1.5);
+    return;
+  }
+
+  let rafId = null;
+  let lastFrame = 0;
+  const FRAME_INTERVAL = 33; // ~30 FPS cap for silky drift + minimal GPU/battery load
+
+  const loop = (now) => {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
+    if (now - lastFrame >= FRAME_INTERVAL) {
+      lastFrame = now;
+      renderFrame(now * 0.001);
+    }
+    rafId = window.requestAnimationFrame(loop);
+  };
+
+  const startLoop = () => {
+    if (!rafId && !document.hidden) {
+      rafId = window.requestAnimationFrame(loop);
+    }
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      startLoop();
+    }
+  });
+
+  startLoop();
+}
 
 /* ---------- 1. Dark / Light Theme ---------- */
 function initTheme() {
@@ -57,7 +604,73 @@ function initTheme() {
   }
 }
 
-/* ---------- 2. Navigation & Mobile Drawer ---------- */
+/* ---------- 2. Bilingual EN / RO Language Engine ---------- */
+function applyLanguage(lang, announce) {
+  currentLang = lang === 'ro' ? 'ro' : 'en';
+  document.documentElement.setAttribute('lang', currentLang);
+  document.title = t('page.title');
+
+  try {
+    localStorage.setItem('portfolio-lang', currentLang);
+  } catch {
+    // ignore storage errors
+  }
+
+  document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+    const active = btn.dataset.langBtn === currentLang;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    const translated = TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key];
+    if (translated) {
+      el.textContent = translated;
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    const translated = TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key];
+    if (translated) {
+      el.setAttribute('placeholder', translated);
+    }
+  });
+
+  if (typeof refreshRoleRotator === 'function') {
+    refreshRoleRotator();
+  }
+  if (typeof refreshProjectsCount === 'function') {
+    refreshProjectsCount();
+  }
+  if (announce) {
+    showToast(t('toast.langSwitched'));
+  }
+}
+
+function initLanguage() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem('portfolio-lang');
+  } catch {
+    saved = null;
+  }
+
+  const initial = saved === 'ro' || saved === 'en' ? saved : 'en';
+  applyLanguage(initial, false);
+
+  document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.langBtn;
+      if (target && target !== currentLang) {
+        applyLanguage(target, true);
+      }
+    });
+  });
+}
+
+/* ---------- 3. Navigation & Mobile Drawer ---------- */
 function initNavigation() {
   const toggleBtn = document.getElementById('mobileMenuToggle');
   const toggleIcon = document.getElementById('mobileMenuIcon');
@@ -102,7 +715,7 @@ function initNavigation() {
   });
 }
 
-/* ---------- 3. Scroll Progress, Navbar Shadow, Scroll-Spy & Back to Top ---------- */
+/* ---------- 4. Scroll Progress, Navbar Shadow, Scroll-Spy & Back to Top ---------- */
 function initScrollEffects() {
   const navbar = document.getElementById('navbar');
   const scrollProgress = document.getElementById('scrollProgress');
@@ -130,7 +743,6 @@ function initScrollEffects() {
       backToTop.classList.toggle('is-visible', scrollY > 480);
     }
 
-    // Active section scroll-spy
     let activeId = '';
     const offset = 150;
     sections.forEach((section) => {
@@ -141,7 +753,6 @@ function initScrollEffects() {
       }
     });
 
-    // If scrolled right to bottom, highlight contact
     if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
       activeId = 'contact';
     }
@@ -176,60 +787,66 @@ function initScrollEffects() {
   }
 }
 
-/* ---------- 4. Subtle Typing Role Rotator ---------- */
+/* ---------- 5. Bilingual Typing Role Rotator ---------- */
 function initRoleRotator() {
   const el = document.getElementById('roleRotator');
   if (!el) return;
 
-  const roles = [
-    'Android & Kotlin Developer',
-    'AI & Computer Vision Builder',
-    'Embedded Systems & IoT Engineer',
-    'Networking & Full-Stack Enthusiast'
-  ];
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) {
-    el.textContent = roles[0];
-    return;
-  }
-
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timerId = null;
   let roleIdx = 0;
-  let charIdx = roles[0].length;
+  let charIdx = 0;
   let isDeleting = false;
 
-  const tick = () => {
-    const currentRole = roles[roleIdx];
-    let delay = 70;
+  const getRoles = () => ROLE_LISTS[currentLang] || ROLE_LISTS.en;
 
-    if (!isDeleting) {
-      charIdx++;
-      el.textContent = currentRole.slice(0, charIdx);
-      if (charIdx === currentRole.length) {
-        isDeleting = true;
-        delay = 2200;
-      }
-    } else {
-      charIdx--;
-      el.textContent = currentRole.slice(0, charIdx);
-      delay = 36;
-      if (charIdx === 0) {
-        isDeleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        delay = 380;
-      }
-    }
+  const start = () => {
+    clearTimeout(timerId);
+    const roles = getRoles();
+    roleIdx = 0;
+    charIdx = roles[0].length;
+    isDeleting = false;
+    el.textContent = roles[0];
 
-    setTimeout(tick, delay);
+    if (reducedMotion) return;
+
+    const tick = () => {
+      const activeRoles = getRoles();
+      const currentRole = activeRoles[roleIdx % activeRoles.length];
+      let delay = 68;
+
+      if (!isDeleting) {
+        charIdx++;
+        el.textContent = currentRole.slice(0, charIdx);
+        if (charIdx >= currentRole.length) {
+          isDeleting = true;
+          delay = 2200;
+        }
+      } else {
+        charIdx--;
+        el.textContent = currentRole.slice(0, charIdx);
+        delay = 34;
+        if (charIdx <= 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % activeRoles.length;
+          delay = 360;
+        }
+      }
+
+      timerId = setTimeout(tick, delay);
+    };
+
+    timerId = setTimeout(() => {
+      isDeleting = true;
+      tick();
+    }, 2300);
   };
 
-  setTimeout(() => {
-    isDeleting = true;
-    tick();
-  }, 2400);
+  refreshRoleRotator = start;
+  start();
 }
 
-/* ---------- 5. Scroll Reveal Animations ---------- */
+/* ---------- 6. Scroll Reveal Animations ---------- */
 function initScrollReveal() {
   const elements = document.querySelectorAll('.reveal');
   if (!elements.length) return;
@@ -254,22 +871,80 @@ function initScrollReveal() {
   elements.forEach((el) => observer.observe(el));
 }
 
-/* ---------- 6. Project Category Filters ---------- */
+/* ---------- 7. Smooth Animated Accordions ---------- */
+function initAccordions() {
+  const accordions = document.querySelectorAll('[data-accordion]');
+  accordions.forEach((acc) => {
+    const trigger = acc.querySelector('.accordion__trigger');
+    const panel = acc.querySelector('.accordion__panel');
+    if (!trigger || !panel) return;
+
+    trigger.addEventListener('click', () => {
+      const willOpen = !acc.classList.contains('is-open');
+      acc.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+      panel.setAttribute('aria-hidden', String(!willOpen));
+    });
+  });
+}
+
+/* ---------- 8. Interactive Cursor Spotlight on Cards ---------- */
+function initSpotlightCards() {
+  if (
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+    (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+  ) {
+    return;
+  }
+
+  document.querySelectorAll('.spotlight-card').forEach((card) => {
+    let raf = null;
+    card.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse' || raf) return;
+        const clientX = e.clientX;
+        const clientY = e.clientY;
+        raf = window.requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${clientX - rect.left}px`);
+          card.style.setProperty('--my', `${clientY - rect.top}px`);
+          raf = null;
+        });
+      },
+      { passive: true }
+    );
+  });
+}
+
+/* ---------- 9. Project Category Filters with Pop-In Animation ---------- */
 function initProjectFilters() {
   const tabs = document.querySelectorAll('.filter-tab');
   const cards = document.querySelectorAll('.project-card');
   const grid = document.getElementById('projectsGrid');
   const countEl = document.getElementById('projectsCount');
   const total = cards.length;
+  let visibleCount = total;
+
+  const updateCountText = () => {
+    if (!countEl) return;
+    countEl.textContent =
+      currentLang === 'ro'
+        ? `Se afișează ${visibleCount} din ${total} proiecte`
+        : `Showing ${visibleCount} of ${total} projects`;
+  };
+
+  refreshProjectsCount = updateCountText;
+  updateCountText();
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const filter = tab.dataset.filter;
 
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
+      tabs.forEach((tBtn) => {
+        const active = tBtn === tab;
+        tBtn.classList.toggle('is-active', active);
+        tBtn.setAttribute('aria-selected', String(active));
       });
 
       if (grid) {
@@ -280,125 +955,225 @@ function initProjectFilters() {
       cards.forEach((card) => {
         const match = filter === 'all' || card.dataset.category === filter;
         card.classList.toggle('is-hidden', !match);
+        card.classList.remove('is-filtering-in');
         if (match) {
           card.classList.add('is-visible');
+          // Trigger reflow cleanly so animation replays on filter change
+          void card.offsetWidth;
+          card.classList.add('is-filtering-in');
           visible++;
         }
       });
 
-      if (countEl) {
-        countEl.textContent = `Showing ${visible} of ${total} projects`;
-      }
+      visibleCount = visible;
+      updateCountText();
     });
   });
 }
 
-/* ---------- 7. Interactive Project Details Modal ---------- */
+/* ---------- 10. Bilingual Project Details Modal ---------- */
 const PROJECT_DETAILS = {
   parkmate: {
-    category: 'Native Android Application • 2026',
-    title: 'ParkMate — Smart Android Parking Assistant',
     image: 'images/projects/parkmate.jpg',
-    description:
-      'A privacy-first native Android application built with Kotlin, Jetpack Compose, and Material 3 that removes the stress of finding your parked vehicle in dense cities or multi-level garages.',
-    highlights: [
-      'Automatic spot capture via BluetoothDisconnectReceiver when turning off your car ignition.',
-      'Interactive OpenStreetMap view (osmdroid) with live walking route overlay and reverse-geocoded street addresses — no proprietary API keys required.',
-      'Built-in CameraX capture & interactive Photo Review canvas supporting Arrow, Circle, and Text annotations for garage pillars and floors.',
-      'Paid parking countdown timer with circular Material 3 indicator and exact AlarmManager 10-minute pre-expiry notifications.',
-      'Live walking compass ("Guide to Car") using Haversine bearing math and Rotation Vector sensor fusion, plus full English & Romanian localization.'
-    ],
+    repoUrl: 'https://github.com/stan4695/ParkMate',
     tech: ['Kotlin 2.0', 'Jetpack Compose', 'Material 3', 'Dagger Hilt', 'Room SQLite', 'DataStore', 'CameraX', 'osmdroid'],
-    repoUrl: 'https://github.com/stan4695/ParkMate'
+    en: {
+      category: 'Native Android Application • 2026',
+      title: 'ParkMate — Smart Android Parking Assistant',
+      description:
+        'A privacy-first native Android application built with Kotlin, Jetpack Compose, and Material 3 that removes the stress of finding your parked vehicle in dense cities or multi-level garages.',
+      highlights: [
+        'Automatic spot capture via BluetoothDisconnectReceiver when turning off your car ignition.',
+        'Interactive OpenStreetMap view (osmdroid) with live walking route overlay and reverse-geocoded street addresses — no proprietary API keys required.',
+        'Built-in CameraX capture & interactive Photo Review canvas supporting Arrow, Circle, and Text annotations for garage pillars and floors.',
+        'Paid parking countdown timer with circular Material 3 indicator and exact AlarmManager 10-minute pre-expiry notifications.',
+        'Live walking compass ("Guide to Car") using Haversine bearing math and Rotation Vector sensor fusion, plus full English & Romanian localization.'
+      ]
+    },
+    ro: {
+      category: 'Aplicație Android Nativă • 2026',
+      title: 'ParkMate — Asistent inteligent de parcare Android',
+      description:
+        'O aplicație Android nativă orientată spre confidențialitate, construită cu Kotlin, Jetpack Compose și Material 3, care elimină stresul regăsirii mașinii parcate în orașe aglomerate sau parcări subterane.',
+      highlights: [
+        'Salvare automată a locului de parcare prin BluetoothDisconnectReceiver la oprirea motorului mașinii.',
+        'Hartă interactivă OpenStreetMap (osmdroid) cu traseu pietonal live și adresă geocodată invers — fără chei API proprietare.',
+        'Captură integrată CameraX și editor foto interactiv cu adnotări (săgeată, cerc, text) pentru etaje și stâlpi.',
+        'Cronometru pentru parcarea cu plată cu indicator circular Material 3 și notificări exacte AlarmManager cu 10 minute înainte de expirare.',
+        'Busolă pietonală live („Guide to Car”) cu fuziune de senzori Rotation Vector și localizare completă Engleză & Română.'
+      ]
+    }
   },
   ainavassist: {
-    category: "Bachelor's Thesis • AI & Android • 2025",
-    title: 'AINavAssist — Assistive Obstacle Detection System',
     image: 'images/projects/ainavassist.jpg',
-    description:
-      'Developed as my Bachelor\'s thesis at ETTI Bucharest to help visually impaired pedestrians navigate urban environments safely through real-time computer vision, hardware distance telemetry, and multimodal guidance.',
-    highlights: [
-      'Custom-trained YOLOv10n model exported to TensorFlow Lite for real-time on-device detection of benches, trash bins, tree trunks, bushes, fences, and pillars.',
-      'Directional spatial awareness classifying detected obstacles relative to the user (left, right, or straight ahead).',
-      'Live ultrasonic distance telemetry streamed over Bluetooth from an external ESP32 sensor module.',
-      'Multimodal feedback combining Android Text-to-Speech (TTS) audio alerts with distance-adaptive haptic vibration intensity.',
-      'Configurable confidence threshold, toggleable TTS/vibration modes, and optional GPU delegate acceleration.'
-    ],
+    repoUrl: 'https://github.com/stan4695/AINavAssist',
     tech: ['Kotlin', 'YOLOv10n', 'PyTorch', 'TFLite', 'OpenCV', 'ESP32', 'Bluetooth', 'Android TTS', 'CVAT'],
-    repoUrl: 'https://github.com/stan4695/AINavAssist'
+    en: {
+      category: "Bachelor's Thesis • AI & Android • 2025",
+      title: 'AINavAssist — Assistive Obstacle Detection System',
+      description:
+        "Developed as my Bachelor's thesis at ETTI Bucharest to help visually impaired pedestrians navigate urban environments safely through real-time computer vision, hardware distance telemetry, and multimodal guidance.",
+      highlights: [
+        'Custom-trained YOLOv10n model exported to TensorFlow Lite for real-time on-device detection of benches, trash bins, tree trunks, bushes, fences, and pillars.',
+        'Directional spatial awareness classifying detected obstacles relative to the user (left, right, or straight ahead).',
+        'Live ultrasonic distance telemetry streamed over Bluetooth from an external ESP32 sensor module.',
+        'Multimodal feedback combining Android Text-to-Speech (TTS) audio alerts with distance-adaptive haptic vibration intensity.',
+        'Configurable confidence threshold, toggleable TTS/vibration modes, and optional GPU delegate acceleration.'
+      ]
+    },
+    ro: {
+      category: 'Lucrare de licență • AI & Android • 2025',
+      title: 'AINavAssist — Sistem AI de navigare asistată',
+      description:
+        'Dezvoltat ca lucrare de licență la ETTI București pentru a ajuta persoanele cu deficiențe de vedere să se deplaseze mai sigur în mediul urban prin computer vision în timp real, telemetrie hardware de distanță și ghidare multimodală.',
+      highlights: [
+        'Model YOLOv10n antrenat custom și exportat în TensorFlow Lite pentru detecția on-device a băncilor, coșurilor, copacilor, gardurilor și stâlpilor.',
+        'Clasificare direcțională spațială a obstacolelor față de utilizator (stânga, dreapta sau înainte).',
+        'Telemetrie live de distanță transmisă prin Bluetooth de la senzori ultrasonici conectați la un ESP32.',
+        'Feedback multimodal care combină alerte vocale Android Text-to-Speech (TTS) cu vibrații haptice proporționale cu apropierea obstacolului.',
+        'Prag de confidență configurabil, opțiuni TTS/vibrații și accelerare GPU opțională.'
+      ]
+    }
   },
   'music-store': {
-    category: 'Full-Stack Web Dashboard • 2025',
-    title: 'Music Store Admin Web',
     image: 'images/projects/music-store.jpg',
-    description:
-      'A responsive web administration suite built with JavaServer Pages (JSP), Apache Tomcat 10, and MySQL for end-to-end management of a music store\'s catalog, customers, and orders.',
-    highlights: [
-      'Secure user registration and login system with hashed password storage (no plain-text credentials).',
-      'Role-based access control separating Administrator management privileges from standard customer views.',
-      'Full CRUD workflows for albums, client profiles, customer orders, and transaction/sales history.',
-      'Interactive clickable table headers allowing ascending/descending column sorting across datasets.'
-    ],
+    repoUrl: 'https://github.com/stan4695/music_store_admin_web',
     tech: ['Java', 'JSP', 'Apache Tomcat 10', 'MySQL', 'HTML5', 'CSS3', 'Bootstrap'],
-    repoUrl: 'https://github.com/stan4695/music_store_admin_web'
+    en: {
+      category: 'Full-Stack Web Dashboard • 2025',
+      title: 'Music Store Admin Web',
+      description:
+        "A responsive web administration suite built with JavaServer Pages (JSP), Apache Tomcat 10, and MySQL for end-to-end management of a music store's catalog, customers, and orders.",
+      highlights: [
+        'Secure user registration and login system with hashed password storage (no plain-text credentials).',
+        'Role-based access control separating Administrator management privileges from standard customer views.',
+        'Full CRUD workflows for albums, client profiles, customer orders, and transaction/sales history.',
+        'Interactive clickable table headers allowing ascending/descending column sorting across datasets.'
+      ]
+    },
+    ro: {
+      category: 'Dashboard Web Full-Stack • 2025',
+      title: 'Music Store Admin Web',
+      description:
+        'Platformă web responsive de administrare construită cu JavaServer Pages (JSP), Apache Tomcat 10 și MySQL pentru gestionarea completă a catalogului de albume, clienților și comenzilor unui magazin de muzică.',
+      highlights: [
+        'Sistem sigur de înregistrare și autentificare cu parole stocate exclusiv sub formă de hash.',
+        'Control al accesului bazat pe roluri (RBAC) care separă drepturile de administrator de cele ale utilizatorilor obișnuiți.',
+        'Operații CRUD complete pentru produse (albume), clienți, comenzi și istoricul tranzacțiilor.',
+        'Sortare dinamică crescătoare/descrescătoare direct din antetul fiecărei coloane de tabel.'
+      ]
+    }
   },
   'obstacle-avoidance': {
-    category: 'Embedded Robotics • 2024',
-    title: 'Autonomous Obstacle Detection & Avoidance System',
     image: 'images/projects/obstacle-avoidance.jpg',
-    description:
-      'An autonomous robotic chassis engineered around an Intel Galileo Gen 2 board and three HC-SR04 ultrasonic sensors to detect nearby barriers and dynamically calculate collision-free maneuvers.',
-    highlights: [
-      'Three-directional ultrasonic sensing array (front and sides) continuously measuring obstacle distance via time-of-flight.',
-      'Custom transistor-switched DC motor control circuitry with diode protection and noise-filtering capacitors.',
-      'Reactive steering algorithm that pivots away from blocked corridors and executes a 180° turnaround when boxed in.',
-      'Complete engineering documentation including functional block diagrams, electrical schematics, and firmware flowcharts.'
-    ],
+    repoUrl: 'https://github.com/stan4695/Obstacle-Detection-Avoidance-System',
     tech: ['C++', 'Intel Galileo Gen 2', 'Arduino IDE', 'HC-SR04 Ultrasonic', 'NPN Transistors', 'DC Motors'],
-    repoUrl: 'https://github.com/stan4695/Obstacle-Detection-Avoidance-System'
+    en: {
+      category: 'Embedded Robotics • 2024',
+      title: 'Autonomous Obstacle Detection & Avoidance System',
+      description:
+        'An autonomous robotic chassis engineered around an Intel Galileo Gen 2 board and three HC-SR04 ultrasonic sensors to detect nearby barriers and dynamically calculate collision-free maneuvers.',
+      highlights: [
+        'Three-directional ultrasonic sensing array (front and sides) continuously measuring obstacle distance via time-of-flight.',
+        'Custom transistor-switched DC motor control circuitry with diode protection and noise-filtering capacitors.',
+        'Reactive steering algorithm that pivots away from blocked corridors and executes a 180° turnaround when boxed in.',
+        'Complete engineering documentation including functional block diagrams, electrical schematics, and firmware flowcharts.'
+      ]
+    },
+    ro: {
+      category: 'Robotică Embedded • 2024',
+      title: 'Sistem autonom de detecție și evitare obstacole',
+      description:
+        'Șasiu robotic autonom construit în jurul plăcii Intel Galileo Gen 2 și a trei senzori ultrasonici HC-SR04 pentru detectarea obstacolelor și calcularea dinamică a manevrelor de ocolire.',
+      highlights: [
+        'Rețea de trei senzori ultrasonici (față și laterale) care măsoară continuu distanța față de obstacole.',
+        'Circuit de comandă a motoarelor DC cu tranzistoare NPN, diode de protecție și condensatoare de filtrare.',
+        'Algoritm reactiv de direcție care ocolește zonele blocate și efectuează întoarcere la 180° când toate direcțiile sunt obstrucționate.',
+        'Documentație tehnică completă: schemă bloc funcțională, schemă electrică și organigramă software.'
+      ]
+    }
   },
   'esp32-iot': {
-    category: 'IoT & Wireless Communication • 2024',
-    title: 'ESP32 Wi-Fi & Bluetooth Communication Bridge',
     image: 'images/projects/esp32-iot.jpg',
-    description:
-      'Dual-mode embedded firmware on an ESP32 microcontroller demonstrating seamless cloud-to-edge wireless bridging between a remote HTTP REST API over Wi-Fi and a mobile companion client over Bluetooth.',
-    highlights: [
-      'Connects securely to local Wi-Fi networks and queries remote REST API endpoints for structured episode datasets.',
-      'Parses incoming responses on-chip and transmits formatted payloads to a paired Android phone via Bluetooth Serial.',
-      'Designed as a modular IoT communication gateway pattern applicable to remote telemetry and smart-device relays.'
-    ],
-    tech: ['C++', 'ESP32', 'Wi-Fi HTTP Client', 'Bluetooth Serial', 'Arduino IDE', 'REST API'],
     repoUrl: 'https://github.com/stan4695/ESP32_Bluetooth_Wi-Fi_Communication',
-    demoUrl: 'https://youtube.com/shorts/0N3MIIEZQ2g'
+    demoUrl: 'https://youtube.com/shorts/0N3MIIEZQ2g',
+    tech: ['C++', 'ESP32', 'Wi-Fi HTTP Client', 'Bluetooth Serial', 'Arduino IDE', 'REST API'],
+    en: {
+      category: 'IoT & Wireless Communication • 2024',
+      title: 'ESP32 Wi-Fi & Bluetooth Communication Bridge',
+      description:
+        'Dual-mode embedded firmware on an ESP32 microcontroller demonstrating seamless cloud-to-edge wireless bridging between a remote HTTP REST API over Wi-Fi and a mobile companion client over Bluetooth.',
+      highlights: [
+        'Connects securely to local Wi-Fi networks and queries remote REST API endpoints for structured episode datasets.',
+        'Parses incoming responses on-chip and transmits formatted payloads to a paired Android phone via Bluetooth Serial.',
+        'Designed as a modular IoT communication gateway pattern applicable to remote telemetry and smart-device relays.'
+      ]
+    },
+    ro: {
+      category: 'IoT & Comunicații Wireless • 2024',
+      title: 'ESP32 Wi-Fi & Bluetooth Communication Bridge',
+      description:
+        'Firmware embedded dual-mode pe microcontrolerul ESP32 care demonstrează puntea wireless dintre un REST API HTTP accesat prin Wi-Fi și o aplicație mobilă conectată prin Bluetooth.',
+      highlights: [
+        'Se conectează la rețeaua Wi-Fi locală și interoghează un REST API extern pentru preluarea datelor structurate.',
+        'Parsează răspunsurile direct pe microcontroler și transmite payload-uri formatate către telefon prin Bluetooth Serial.',
+        'Arhitectură modulară de tip gateway IoT, aplicabilă pentru telemetrie și relee inteligente.'
+      ]
+    }
   },
   'crud-app': {
-    category: 'Desktop Application • 2025',
-    title: 'Telecom CRUD Management App (JavaFX)',
     image: 'images/projects/crud-app.jpg',
-    description:
-      'A desktop database management system built with JavaFX, FXML, and MySQL to model and manage a Many-to-Many relational schema connecting telecom subscribers, providers, and active subscriptions.',
-    highlights: [
-      'Clean relational schema with foreign-key integrity linking subscribers, telecom companies, and a junction subscriptions table.',
-      'Structured MVC architecture separating database operations (DBOperations), view controllers, and domain model classes.',
-      'Complete Create, Read, Update, and Delete workflows with an intuitive Scene Builder FXML graphical interface.'
-    ],
+    repoUrl: 'https://github.com/stan4695/CRUD-App',
     tech: ['Java', 'JavaFX', 'FXML', 'Scene Builder', 'MySQL', 'JDBC'],
-    repoUrl: 'https://github.com/stan4695/CRUD-App'
+    en: {
+      category: 'Desktop Application • 2025',
+      title: 'Telecom CRUD Management App (JavaFX)',
+      description:
+        'A desktop database management system built with JavaFX, FXML, and MySQL to model and manage a Many-to-Many relational schema connecting telecom subscribers, providers, and active subscriptions.',
+      highlights: [
+        'Clean relational schema with foreign-key integrity linking subscribers, telecom companies, and a junction subscriptions table.',
+        'Structured MVC architecture separating database operations (DBOperations), view controllers, and domain model classes.',
+        'Complete Create, Read, Update, and Delete workflows with an intuitive Scene Builder FXML graphical interface.'
+      ]
+    },
+    ro: {
+      category: 'Aplicație Desktop • 2025',
+      title: 'Aplicație Desktop CRUD Telecom (JavaFX)',
+      description:
+        'Sistem desktop de gestiune a bazelor de date construit în JavaFX, FXML și MySQL pentru modelarea și administrarea unei relații Many-to-Many între abonați, operatori telecom și abonamente.',
+      highlights: [
+        'Schemă relațională curată cu integritate referențială prin chei străine și tabelă intermediară de legătură.',
+        'Arhitectură MVC clară ce separă operațiile DB (DBOperations), controllerele și modelele de domeniu.',
+        'Operații complete de creare, vizualizare, actualizare și ștergere printr-o interfață grafică intuitivă FXML.'
+      ]
+    }
   },
   'web-database': {
-    category: 'Web & Relational Database • 2024',
-    title: 'Web Database Interface',
     image: 'images/projects/web-database.jpg',
-    description:
-      'A server-rendered relational database interface built on JavaServer Pages (JSP), modular JavaBeans, and MySQL running on Apache Tomcat 10.',
-    highlights: [
-      'Dedicated JavaBean data-access layer encapsulating MySQL JDBC connectivity and full CRUD SQL operations.',
-      'Multi-view JSP web interface styled with clean HTML5 and CSS3 for viewing, inserting, updating, and deleting records.',
-      'Includes structured academic documentation covering database modeling and server deployment.'
-    ],
+    repoUrl: 'https://github.com/stan4695/Web-Database-Interface',
     tech: ['Java', 'JSP', 'JavaBeans', 'HTML5', 'CSS3', 'MySQL', 'Apache Tomcat 10'],
-    repoUrl: 'https://github.com/stan4695/Web-Database-Interface'
+    en: {
+      category: 'Web & Relational Database • 2024',
+      title: 'Web Database Interface',
+      description:
+        'A server-rendered relational database interface built on JavaServer Pages (JSP), modular JavaBeans, and MySQL running on Apache Tomcat 10.',
+      highlights: [
+        'Dedicated JavaBean data-access layer encapsulating MySQL JDBC connectivity and full CRUD SQL operations.',
+        'Multi-view JSP web interface styled with clean HTML5 and CSS3 for viewing, inserting, updating, and deleting records.',
+        'Includes structured academic documentation covering database modeling and server deployment.'
+      ]
+    },
+    ro: {
+      category: 'Web & Baze de date relaționale • 2024',
+      title: 'Interfață Web pentru Baze de Date',
+      description:
+        'Interfață web server-side pentru gestionarea unei baze de date relaționale, implementată cu JavaServer Pages (JSP), JavaBeans modulare și MySQL pe Apache Tomcat 10.',
+      highlights: [
+        'Strat dedicat de acces la date prin JavaBean care încapsulează conectivitatea JDBC MySQL și operațiile CRUD.',
+        'Interfață JSP multi-pagină stilizată cu HTML5 și CSS3 pentru vizualizarea, adăugarea, modificarea și ștergerea datelor.',
+        'Include documentație tehnică detaliată privind modelarea bazei de date și configurarea serverului.'
+      ]
+    }
   }
 };
 
@@ -442,17 +1217,18 @@ function initProjectModal() {
   const openModal = (projectId, triggerEl) => {
     const project = PROJECT_DETAILS[projectId];
     if (!project) return;
+    const loc = project[currentLang] || project.en;
 
     lastTrigger = triggerEl || null;
 
     modalImg.src = project.image;
-    modalImg.alt = project.title;
-    modalCategory.textContent = project.category;
-    modalTitle.textContent = project.title;
-    modalDesc.textContent = project.description;
+    modalImg.alt = loc.title;
+    modalCategory.textContent = loc.category;
+    modalTitle.textContent = loc.title;
+    modalDesc.textContent = loc.description;
 
     modalHighlights.replaceChildren();
-    project.highlights.forEach((item) => {
+    loc.highlights.forEach((item) => {
       const li = document.createElement('li');
       const icon = document.createElement('i');
       icon.className = 'fa-solid fa-circle-check';
@@ -476,7 +1252,7 @@ function initProjectModal() {
       project.repoUrl,
       'btn btn--primary',
       'fa-brands fa-github',
-      'View Source on GitHub'
+      t('modal.viewGithub')
     );
     if (repoLink) modalActions.appendChild(repoLink);
 
@@ -485,7 +1261,7 @@ function initProjectModal() {
         project.demoUrl,
         'btn btn--secondary',
         'fa-brands fa-youtube',
-        'Watch Video Demo'
+        t('modal.watchDemo')
       );
       if (demoLink) modalActions.appendChild(demoLink);
     }
@@ -526,7 +1302,7 @@ function initProjectModal() {
   });
 }
 
-/* ---------- 8. Copy Email & Toast Utility ---------- */
+/* ---------- 11. Copy Email & Toast Utility ---------- */
 let toastTimeout = null;
 
 function showToast(message) {
@@ -547,6 +1323,15 @@ function initCopyEmail() {
   const btn = document.getElementById('copyEmailBtn');
   if (!btn) return;
 
+  const setCopyButtonContent = (iconClass, text) => {
+    const icon = document.createElement('i');
+    icon.className = iconClass;
+    icon.setAttribute('aria-hidden', 'true');
+    const span = document.createElement('span');
+    span.textContent = text;
+    btn.replaceChildren(icon, span);
+  };
+
   btn.addEventListener('click', async () => {
     const email = btn.dataset.email || 'scatalin800@gmail.com';
     try {
@@ -562,27 +1347,18 @@ function initCopyEmail() {
       document.body.removeChild(temp);
     }
 
-    const setCopyButtonContent = (iconClass, text) => {
-      const icon = document.createElement('i');
-      icon.className = iconClass;
-      icon.setAttribute('aria-hidden', 'true');
-      const span = document.createElement('span');
-      span.textContent = text;
-      btn.replaceChildren(icon, span);
-    };
-
     btn.classList.add('is-copied');
-    setCopyButtonContent('fa-solid fa-check', 'Copied');
-    showToast('Email copied: scatalin800@gmail.com');
+    setCopyButtonContent('fa-solid fa-check', t('contact.copied'));
+    showToast(t('toast.emailCopied'));
 
     setTimeout(() => {
       btn.classList.remove('is-copied');
-      setCopyButtonContent('fa-regular fa-copy', 'Copy');
+      setCopyButtonContent('fa-regular fa-copy', t('contact.copy'));
     }, 2400);
   });
 }
 
-/* ---------- 9. Fully Functional Contact Me Form ---------- */
+/* ---------- 12. Fully Functional, Server-Protected Contact Form ---------- */
 function initContactForm() {
   const form = document.getElementById('contactForm');
   if (!form) return;
@@ -609,7 +1385,7 @@ function initContactForm() {
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const CONTROL_CHARS_REGEX = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
   const FORM_LOADED_AT = Date.now();
-  const COOLDOWN_MS = 30 * 60 * 1000; // 30 minutes (mirrors server-side Edge Function limit)
+  const COOLDOWN_MS = 30 * 60 * 1000; // 30 minutes (authoritative check runs server-side on Netlify Edge)
   const COOLDOWN_KEY = 'portfolio-last-submit';
 
   const sanitizeText = (value, maxLen) =>
@@ -618,18 +1394,17 @@ function initContactForm() {
       .trim()
       .slice(0, maxLen);
 
-  // Quick topic selection
+  // Quick topic selection (uses current translated text)
   topicChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       topicChips.forEach((c) => c.classList.remove('is-selected'));
       chip.classList.add('is-selected');
-      subjectInput.value = chip.dataset.topic;
+      subjectInput.value = chip.textContent.trim();
       validateField(subjectInput);
       messageInput.focus();
     });
   });
 
-  // Character counter
   const updateCharCount = () => {
     if (charCount) {
       charCount.textContent = `${messageInput.value.length} / 2000`;
@@ -638,7 +1413,6 @@ function initContactForm() {
   messageInput.addEventListener('input', updateCharCount);
   updateCharCount();
 
-  // Field validation helper
   const validateField = (input) => {
     const group = input.closest('.form-group');
     const val = input.value.trim();
@@ -679,10 +1453,10 @@ function initContactForm() {
     submitBtn.disabled = isLoading;
     if (isLoading) {
       submitIcon.className = 'fa-solid fa-spinner fa-spin';
-      submitText.textContent = 'Sending Message...';
+      submitText.textContent = t('contact.sending');
     } else {
       submitIcon.className = 'fa-solid fa-paper-plane';
-      submitText.textContent = 'Send Message';
+      submitText.textContent = t('contact.submit');
     }
   };
 
@@ -715,18 +1489,27 @@ function initContactForm() {
     );
     const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
+    const isRo = currentLang === 'ro';
     const wrapper = document.createElement('div');
 
     const strong = document.createElement('strong');
     const warnIcon = document.createElement('i');
     warnIcon.className = 'fa-solid fa-triangle-exclamation';
     warnIcon.setAttribute('aria-hidden', 'true');
-    strong.append(warnIcon, document.createTextNode(' Could not reach the mail service right now.'));
+    strong.append(
+      warnIcon,
+      document.createTextNode(
+        isRo
+          ? ' Serviciul de email nu a putut fi contactat momentan.'
+          : ' Could not reach the mail service right now.'
+      )
+    );
 
     const desc = document.createElement('p');
     desc.className = 'form-status__desc';
-    desc.textContent =
-      'You can send your pre-filled message immediately via your email app or copy it to clipboard.';
+    desc.textContent = isRo
+      ? 'Poți trimite mesajul pre-completat direct din aplicația ta de email sau îl poți copia în clipboard.'
+      : 'You can send your pre-filled message immediately via your email app or copy it to clipboard.';
 
     const actions = document.createElement('div');
     actions.className = 'form-status__actions';
@@ -737,7 +1520,10 @@ function initContactForm() {
     const mailIcon = document.createElement('i');
     mailIcon.className = 'fa-solid fa-envelope-open-text';
     mailIcon.setAttribute('aria-hidden', 'true');
-    mailtoLink.append(mailIcon, document.createTextNode(' Open Pre-Filled Email'));
+    mailtoLink.append(
+      mailIcon,
+      document.createTextNode(isRo ? ' Deschide în aplicația de email' : ' Open Pre-Filled Email')
+    );
 
     const copyDraftBtn = document.createElement('button');
     copyDraftBtn.type = 'button';
@@ -745,15 +1531,18 @@ function initContactForm() {
     const copyIcon = document.createElement('i');
     copyIcon.className = 'fa-regular fa-copy';
     copyIcon.setAttribute('aria-hidden', 'true');
-    copyDraftBtn.append(copyIcon, document.createTextNode(' Copy Message'));
+    copyDraftBtn.append(
+      copyIcon,
+      document.createTextNode(isRo ? ' Copiază mesajul' : ' Copy Message')
+    );
 
     copyDraftBtn.addEventListener('click', async () => {
       const draft = `To: ${TARGET_EMAIL}\nSubject: ${payload.subject}\nFrom: ${payload.name} <${payload.email}>\n\n${payload.message}`;
       try {
         await navigator.clipboard.writeText(draft);
-        showToast('Message draft copied to clipboard!');
+        showToast(t('toast.draftCopied'));
       } catch {
-        showToast('Please select and copy your message manually.');
+        showToast(t('toast.draftManual'));
       }
     });
 
@@ -766,7 +1555,7 @@ function initContactForm() {
   const isLocalhost = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
 
   const sendViaNetlifyForms = async (payload) => {
-    if (isLocalhost) return { ok: false, status: 0, data: null };
+    if (isLocalhost) return { ok: false, status: 0, data: null, retryAfterHeader: 0 };
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
@@ -807,33 +1596,47 @@ function initContactForm() {
     }
   };
 
+  const formatCooldownNotice = (minutes) => {
+    if (currentLang === 'ro') {
+      return {
+        title: 'Limită de trimitere activă (30 de minute).',
+        desc: `Pentru protecție anti-spam, se poate trimite un singur mesaj la fiecare 30 de minute. Te rog încearcă din nou peste aproximativ ${minutes} ${minutes === 1 ? 'minut' : 'minute'}.`
+      };
+    }
+    return {
+      title: 'Rate limit active (30-minute cooldown).',
+      desc: `For spam protection, only one message every 30 minutes is allowed. Please try again in about ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`
+    };
+  };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     hideErrorBanner();
 
-    // Anti-spam honeypot & instant bot-submission timing guard
     if (botField && botField.value.trim() !== '') {
       return;
     }
     if (Date.now() - FORM_LOADED_AT < 1500) {
-      showSimpleError('Please wait a moment.', 'Take a second to review your message before sending.');
+      showSimpleError(
+        currentLang === 'ro' ? 'Așteaptă o clipă.' : 'Please wait a moment.',
+        currentLang === 'ro'
+          ? 'Verifică mesajul o secundă înainte de trimitere.'
+          : 'Take a second to review your message before sending.'
+      );
       return;
     }
 
-    // Friendly client-side hint (authoritative 30-minute limit is enforced server-side on Netlify Edge)
+    // Friendly local hint (authoritative 30-min lock is enforced server-side on Netlify Edge)
     try {
       const lastSent = Number(localStorage.getItem(COOLDOWN_KEY) || 0);
       const remainingMs = COOLDOWN_MS - (Date.now() - lastSent);
       if (lastSent > 0 && remainingMs > 0) {
-        const mins = Math.ceil(remainingMs / 60000);
-        showSimpleError(
-          'Rate limit active (30-minute cooldown).',
-          `You have already sent a message recently. Please wait about ${mins} minute${mins === 1 ? '' : 's'} before sending another.`
-        );
+        const notice = formatCooldownNotice(Math.max(1, Math.ceil(remainingMs / 60000)));
+        showSimpleError(notice.title, notice.desc);
         return;
       }
     } catch {
-      // localStorage may be disabled in strict privacy modes
+      // ignore storage errors
     }
 
     const vName = validateField(nameInput);
@@ -866,10 +1669,13 @@ function initContactForm() {
       }
       formContainer.classList.add('is-hidden-panel');
       if (successSummary) {
-        successSummary.textContent = `Thanks, ${payload.name}! Your message regarding "${payload.subject}" has been sent to Catalin. Expect a reply at ${payload.email} soon.`;
+        successSummary.textContent =
+          currentLang === 'ro'
+            ? `Mulțumesc, ${payload.name}! Mesajul tău despre „${payload.subject}” a fost trimis către Cătălin. Vei primi un răspuns la ${payload.email} în curând.`
+            : `Thanks, ${payload.name}! Your message regarding "${payload.subject}" has been sent to Catalin. Expect a reply at ${payload.email} soon.`;
       }
       successPanel.classList.add('is-visible');
-      showToast('Message delivered successfully!');
+      showToast(t('toast.sent'));
     } else if (result.status === 429) {
       const retrySeconds =
         (result.data && Number(result.data.retryAfterSeconds)) ||
@@ -882,14 +1688,15 @@ function initContactForm() {
       } catch {
         // ignore storage errors
       }
-      showSimpleError(
-        'Too many messages — 30-minute cooldown active.',
-        `For spam protection, only one message every 30 minutes is allowed. Please try again in ${retryMinutes} minute${retryMinutes === 1 ? '' : 's'}.`
-      );
+      const notice = formatCooldownNotice(retryMinutes);
+      showSimpleError(notice.title, notice.desc);
     } else if (result.status === 400 || result.status === 403 || result.status === 413) {
       showSimpleError(
-        'Submission could not be accepted.',
-        (result.data && result.data.message) || 'Please review your inputs and try again.'
+        currentLang === 'ro' ? 'Mesajul nu a putut fi acceptat.' : 'Submission could not be accepted.',
+        (result.data && result.data.message) ||
+          (currentLang === 'ro'
+            ? 'Te rog verifică datele introduse și încearcă din nou.'
+            : 'Please review your inputs and try again.')
       );
     } else {
       showFallbackError(payload);
@@ -915,7 +1722,7 @@ function initContactForm() {
   }
 }
 
-/* ---------- 10. Dynamic Year ---------- */
+/* ---------- 13. Dynamic Year ---------- */
 function initCurrentYear() {
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
