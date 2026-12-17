@@ -486,12 +486,12 @@ function initLiveGradientBackground() {
   };
 
   const LIGHT_PALETTE = {
-    base: '#f8fafc',
+    base: '#dbedfb',
     orbs: [
-      { color: 'rgba(56, 189, 248, 0.28)', r: 62, ax: 0.25, ay: 0.3, sx: 0.23, sy: 0.17, px: 0.0, py: 0.4 },
-      { color: 'rgba(129, 140, 248, 0.26)', r: 66, ax: 0.74, ay: 0.66, sx: 0.19, sy: 0.25, px: 1.7, py: 0.9 },
-      { color: 'rgba(192, 132, 252, 0.20)', r: 54, ax: 0.54, ay: 0.24, sx: 0.15, sy: 0.21, px: 3.1, py: 2.2 },
-      { color: 'rgba(52, 211, 153, 0.18)', r: 50, ax: 0.3, ay: 0.78, sx: 0.21, sy: 0.14, px: 4.4, py: 1.3 }
+      { color: 'rgba(56, 189, 248, 0.42)', r: 64, ax: 0.24, ay: 0.28, sx: 0.23, sy: 0.17, px: 0.0, py: 0.4 },
+      { color: 'rgba(59, 130, 246, 0.34)', r: 68, ax: 0.74, ay: 0.66, sx: 0.19, sy: 0.25, px: 1.7, py: 0.9 },
+      { color: 'rgba(99, 102, 241, 0.24)', r: 56, ax: 0.54, ay: 0.24, sx: 0.15, sy: 0.21, px: 3.1, py: 2.2 },
+      { color: 'rgba(14, 165, 233, 0.30)', r: 54, ax: 0.28, ay: 0.78, sx: 0.21, sy: 0.14, px: 4.4, py: 1.3 }
     ]
   };
 
@@ -617,7 +617,7 @@ function initTheme() {
       );
     }
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', theme === 'dark' ? '#070b14' : '#f8fafc');
+      metaThemeColor.setAttribute('content', theme === 'dark' ? '#070b14' : '#e2effb');
     }
   };
 
