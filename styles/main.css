@@ -59,37 +59,37 @@
 }
 
 [data-theme="light"] {
-  --bg-body: #e2effb;
-  --bg-surface: #edf6fe;
-  --bg-surface-elevated: #d8ebfc;
-  --bg-surface-hover: #c9e2fa;
-  --bg-glass: rgba(220, 238, 252, 0.84);
-  --bg-badge: rgba(2, 132, 199, 0.13);
-  --bg-input: #f3f9ff;
+  --bg-body: #dcebfa;
+  --bg-surface: #f1f7fe;
+  --bg-surface-elevated: #d5e8fa;
+  --bg-surface-hover: #c3dff8;
+  --bg-glass: rgba(216, 236, 252, 0.88);
+  --bg-badge: rgba(3, 105, 161, 0.13);
+  --bg-input: #f7fbff;
 
-  --border-subtle: rgba(14, 74, 128, 0.14);
-  --border-strong: rgba(14, 74, 128, 0.26);
-  --border-accent: rgba(2, 132, 199, 0.42);
+  --border-subtle: rgba(11, 56, 102, 0.16);
+  --border-strong: rgba(11, 56, 102, 0.30);
+  --border-accent: rgba(3, 105, 161, 0.48);
 
-  --text-primary: #0b1f38;
-  --text-secondary: #2c4a6b;
-  --text-muted: #4f6f92;
+  --text-primary: #071426;
+  --text-secondary: #1a3552;
+  --text-muted: #2f4e70;
 
-  --accent-primary: #0284c7;
-  --accent-secondary: #2563eb;
-  --accent-tertiary: #047857;
-  --accent-warning: #d97706;
-  --accent-danger: #dc2626;
-  --accent-gradient: linear-gradient(135deg, #0284c7 0%, #2563eb 58%, #4f46e5 100%);
-  --accent-gradient-soft: linear-gradient(135deg, rgba(2, 132, 199, 0.13) 0%, rgba(37, 99, 235, 0.13) 100%);
+  --accent-primary: #0369a1;
+  --accent-secondary: #1d4ed8;
+  --accent-tertiary: #065f46;
+  --accent-warning: #b45309;
+  --accent-danger: #b91c1c;
+  --accent-gradient: linear-gradient(135deg, #0369a1 0%, #1d4ed8 55%, #4338ca 100%);
+  --accent-gradient-soft: linear-gradient(135deg, rgba(3, 105, 161, 0.14) 0%, rgba(29, 78, 216, 0.14) 100%);
 
-  --shadow-sm: 0 4px 16px rgba(14, 58, 108, 0.08);
-  --shadow-md: 0 12px 32px rgba(14, 58, 108, 0.11);
-  --shadow-lg: 0 24px 54px rgba(14, 58, 108, 0.15);
-  --shadow-glow: 0 0 36px rgba(2, 132, 199, 0.18);
+  --shadow-sm: 0 4px 16px rgba(10, 46, 88, 0.09);
+  --shadow-md: 0 12px 32px rgba(10, 46, 88, 0.12);
+  --shadow-lg: 0 24px 54px rgba(10, 46, 88, 0.16);
+  --shadow-glow: 0 0 36px rgba(3, 105, 161, 0.18);
 
-  --logo-filter: brightness(0) saturate(100%) invert(11%) sepia(38%) saturate(1850%) hue-rotate(192deg) brightness(92%) contrast(96%);
-  --grid-dot: rgba(14, 74, 128, 0.16);
+  --logo-filter: brightness(0) saturate(100%) invert(8%) sepia(36%) saturate(2200%) hue-rotate(194deg) brightness(90%) contrast(100%);
+  --grid-dot: rgba(11, 56, 102, 0.17);
 }
 
 /* ---------- Base Reset ---------- */
@@ -1713,6 +1713,21 @@ ul, ol {
   padding: 0.16rem 0.55rem;
   border-radius: var(--radius-pill);
   white-space: nowrap;
+}
+
+[data-theme="light"] .grade-pill {
+  background: rgba(6, 95, 70, 0.13);
+  color: #065f46;
+}
+
+[data-theme="light"] .tech-tag {
+  color: #163352;
+  background: #d7eafb;
+  border-color: rgba(11, 56, 102, 0.18);
+}
+
+[data-theme="light"] .form-input::placeholder {
+  color: #466688;
 }
 
 /* ---------- Contact Section ---------- */
