@@ -413,14 +413,14 @@ const TRANSLATIONS = {
 const ROLE_LISTS = {
   en: [
     'Android & Kotlin Developer',
-    'Cybersecurity & Networking Enthusiast',
-    'AI & Computer Vision Builder',
-    'Embedded Systems & IoT Engineer'
+    'Cybersecurity & Networking',
+    'AI & Computer Vision',
+    'Embedded Systems & IoT'
   ],
   ro: [
     'Dezvoltator Android & Kotlin',
     'Rețelistică & Cybersecurity',
-    'Pasionat de AI & Computer Vision',
+    'AI & Computer Vision',
     'Sisteme Embedded & IoT'
   ]
 };
@@ -536,14 +536,32 @@ function initLiveGradientBackground() {
 
   let rafId = null;
   let lastFrame = 0;
-  const FRAME_INTERVAL = 33; // ~30 FPS cap for silky drift + minimal GPU/battery load
+  let isScrolling = false;
+  let scrollIdleTimer = null;
+  const isTouchDevice = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  const FRAME_INTERVAL = isTouchDevice ? 50 : 33; // ~20 FPS on mobile touch, ~30 FPS on desktop
+
+  // Pause canvas redraw briefly while actively scrolling on mobile for buttery 60/120fps scroll
+  if (isTouchDevice) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        isScrolling = true;
+        clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = setTimeout(() => {
+          isScrolling = false;
+        }, 140);
+      },
+      { passive: true }
+    );
+  }
 
   const loop = (now) => {
     if (document.hidden) {
       rafId = null;
       return;
     }
-    if (now - lastFrame >= FRAME_INTERVAL) {
+    if (!isScrolling && now - lastFrame >= FRAME_INTERVAL) {
       lastFrame = now;
       renderFrame(now * 0.001);
     }
@@ -754,7 +772,7 @@ function initScrollEffects() {
     const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
 
     if (scrollProgress) {
-      scrollProgress.style.width = `${progress}%`;
+      scrollProgress.style.transform = `scaleX(${progress / 100})`;
     }
 
     if (navbar) {
@@ -809,7 +827,7 @@ function initScrollEffects() {
   }
 }
 
-/* ---------- 5. Bilingual Typing Role Rotator ---------- */
+/* ---------- 5. Bilingual Typing Role Rotator (pauses when hero is off-screen) ---------- */
 function initRoleRotator() {
   const el = document.getElementById('roleRotator');
   if (!el) return;
@@ -819,6 +837,18 @@ function initRoleRotator() {
   let roleIdx = 0;
   let charIdx = 0;
   let isDeleting = false;
+  let heroVisible = true;
+
+  const heroSection = el.closest('.hero');
+  if (heroSection && 'IntersectionObserver' in window) {
+    const heroObs = new IntersectionObserver(
+      (entries) => {
+        heroVisible = entries[0].isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    heroObs.observe(heroSection);
+  }
 
   const getRoles = () => ROLE_LISTS[currentLang] || ROLE_LISTS.en;
 
@@ -833,6 +863,11 @@ function initRoleRotator() {
     if (reducedMotion) return;
 
     const tick = () => {
+      if (!heroVisible || document.hidden) {
+        timerId = setTimeout(tick, 400);
+        return;
+      }
+
       const activeRoles = getRoles();
       const currentRole = activeRoles[roleIdx % activeRoles.length];
       let delay = 68;
