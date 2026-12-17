@@ -30,10 +30,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" integrity="sha384-DjehTlU5SubGD1zUGe78SkwLgw+q2y9DXnmy3EaDbXA9nvFMPW3LP5verNrWr9rW" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="styles/main.css?v=20261217d">
+  <link rel="stylesheet" href="styles/main.css?v=20261217e">
 
   <!-- External theme & language bootstrap (no inline scripts for strict CSP) -->
-  <script src="scripts/theme-init.js?v=20261217d"></script>
+  <script src="scripts/theme-init.js?v=20261217e"></script>
 </head>
 <body>
   <!-- Live Procedural Gradient Background (low-resource offscreen-scaled canvas) -->
@@ -52,7 +52,8 @@
         <img src="images/logo.png" alt="Catalin Stan" class="navbar__logo">
       </a>
 
-      <nav class="navbar__links" aria-label="Primary navigation">
+      <nav class="navbar__links" id="navbarLinks" aria-label="Primary navigation">
+        <span class="navbar__pill" id="navPill" aria-hidden="true"></span>
         <a href="#about" class="navbar__link" data-nav-link="about">
           <i class="fa-solid fa-user" aria-hidden="true"></i>
           <span data-i18n="nav.about">About</span>
@@ -149,11 +150,11 @@
             </p>
 
             <div class="hero__cta">
-              <a href="#projects" class="btn btn--primary">
+              <a href="#projects" class="btn btn--primary magnetic">
                 <i class="fa-solid fa-rocket" aria-hidden="true"></i>
                 <span data-i18n="hero.ctaProjects">Explore Projects</span>
               </a>
-              <a href="#contact" class="btn btn--secondary">
+              <a href="#contact" class="btn btn--secondary magnetic">
                 <i class="fa-regular fa-envelope" aria-hidden="true"></i>
                 <span data-i18n="hero.ctaContact">Get in Touch</span>
               </a>
@@ -161,23 +162,23 @@
 
             <div class="hero__socials">
               <span class="hero__socials-label" data-i18n="hero.findMe">Find me on</span>
-              <a href="https://github.com/stan4695" target="_blank" rel="noopener noreferrer" class="btn--icon" aria-label="GitHub Profile" title="GitHub">
+              <a href="https://github.com/stan4695" target="_blank" rel="noopener noreferrer" class="btn--icon magnetic" aria-label="GitHub Profile" title="GitHub">
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/in/catalin-stan4695/" target="_blank" rel="noopener noreferrer" class="btn--icon" aria-label="LinkedIn Profile" title="LinkedIn">
+              <a href="https://www.linkedin.com/in/catalin-stan4695/" target="_blank" rel="noopener noreferrer" class="btn--icon magnetic" aria-label="LinkedIn Profile" title="LinkedIn">
                 <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
               </a>
-              <a href="https://www.youtube.com/@stan4695yt" target="_blank" rel="noopener noreferrer" class="btn--icon" aria-label="YouTube Channel" title="YouTube">
+              <a href="https://www.youtube.com/@stan4695yt" target="_blank" rel="noopener noreferrer" class="btn--icon magnetic" aria-label="YouTube Channel" title="YouTube">
                 <i class="fa-brands fa-youtube" aria-hidden="true"></i>
               </a>
-              <a href="mailto:scatalin800@gmail.com" class="btn--icon" aria-label="Send Email" title="Email">
+              <a href="mailto:scatalin800@gmail.com" class="btn--icon magnetic" aria-label="Send Email" title="Email">
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
               </a>
             </div>
           </div>
 
-          <div class="hero__visual reveal reveal-delay-1">
-            <div class="portrait-frame">
+          <div class="hero__visual reveal reveal-delay-1" id="heroVisual">
+            <div class="portrait-frame" id="portraitFrame">
               <div class="portrait-frame__ring" aria-hidden="true"></div>
               <div class="portrait-frame__border">
                 <img src="images/profile-image.webp" alt="Portrait of Catalin Stan by the sea" class="portrait-frame__img" width="640" height="640" fetchpriority="high" decoding="async">
@@ -205,7 +206,7 @@
               <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
             </div>
             <div>
-              <div class="metric-card__value">7+</div>
+              <div class="metric-card__value" data-count-to="7" data-count-suffix="+">7+</div>
               <div class="metric-card__label" data-i18n="metrics.projects">Engineering Projects</div>
             </div>
           </div>
@@ -434,10 +435,11 @@
 
         <div class="projects-grid projects-grid--bento" id="projectsGrid">
           <!-- 1. ParkMate -->
-          <article class="project-card project-card--wide spotlight-card reveal" data-category="mobile-ai" data-project-id="parkmate">
-            <div class="project-card__media">
+          <article class="project-card project-card--wide project-card--featured spotlight-card reveal" data-category="mobile-ai" data-project-id="parkmate">
+            <div class="project-card__media" data-open-project="parkmate">
               <img src="images/projects/parkmate.webp" alt="ParkMate Android Parking Assistant illustration" class="project-card__img" width="960" height="540" loading="lazy" decoding="async">
               <div class="project-card__overlay"></div>
+              <span class="project-card__preview-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i> <span data-i18n="projects.quickView">Quick Preview</span></span>
               <div class="project-card__badges">
                 <span class="project-badge project-badge--highlight"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-i18n="projects.badgeFeatured">Featured</span></span>
                 <span class="project-badge">Mobile &bull; 2026</span>
@@ -468,10 +470,11 @@
           </article>
 
           <!-- 2. AINavAssist -->
-          <article class="project-card project-card--wide spotlight-card reveal reveal-delay-1" data-category="mobile-ai" data-project-id="ainavassist">
-            <div class="project-card__media">
+          <article class="project-card project-card--wide project-card--featured spotlight-card reveal reveal-delay-1" data-category="mobile-ai" data-project-id="ainavassist">
+            <div class="project-card__media" data-open-project="ainavassist">
               <img src="images/projects/ainavassist.webp" alt="AINavAssist AI Obstacle Detection System illustration" class="project-card__img" width="960" height="540" loading="lazy" decoding="async">
               <div class="project-card__overlay"></div>
+              <span class="project-card__preview-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i> <span data-i18n="projects.quickView">Quick Preview</span></span>
               <div class="project-card__badges">
                 <span class="project-badge project-badge--highlight"><i class="fa-solid fa-award" aria-hidden="true"></i> <span data-i18n="projects.badgeThesis">Bachelor's Thesis</span></span>
                 <span class="project-badge">AI &amp; Mobile &bull; 2025</span>
@@ -503,9 +506,10 @@
 
           <!-- 3. Music Store Admin Web -->
           <article class="project-card spotlight-card reveal" data-category="web-desktop" data-project-id="music-store">
-            <div class="project-card__media">
+            <div class="project-card__media" data-open-project="music-store">
               <img src="images/projects/music-store.webp" alt="Music Store Admin Web Dashboard illustration" class="project-card__img" width="960" height="540" loading="lazy" decoding="async">
               <div class="project-card__overlay"></div>
+              <span class="project-card__preview-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i> <span data-i18n="projects.quickView">Quick Preview</span></span>
               <div class="project-card__badges">
                 <span class="project-badge">Web App &bull; 2025</span>
               </div>
@@ -535,9 +539,10 @@
 
           <!-- 4. Obstacle Detection & Avoidance System -->
           <article class="project-card spotlight-card reveal reveal-delay-1" data-category="embedded" data-project-id="obstacle-avoidance">
-            <div class="project-card__media">
+            <div class="project-card__media" data-open-project="obstacle-avoidance">
               <img src="images/projects/obstacle-avoidance.webp" alt="Autonomous Obstacle Detection and Avoidance Rover illustration" class="project-card__img" width="960" height="540" loading="lazy" decoding="async">
               <div class="project-card__overlay"></div>
+              <span class="project-card__preview-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i> <span data-i18n="projects.quickView">Quick Preview</span></span>
               <div class="project-card__badges">
                 <span class="project-badge">Embedded &bull; 2024</span>
               </div>
@@ -566,9 +571,10 @@
 
           <!-- 5. ESP32 Wi-Fi & Bluetooth Communication -->
           <article class="project-card spotlight-card reveal reveal-delay-2" data-category="embedded" data-project-id="esp32-iot">
-            <div class="project-card__media">
+            <div class="project-card__media" data-open-project="esp32-iot">
               <img src="images/projects/esp32-iot.webp" alt="ESP32 Wi-Fi and Bluetooth IoT Communication illustration" class="project-card__img" width="960" height="540" loading="lazy" decoding="async">
               <div class="project-card__overlay"></div>
+              <span class="project-card__preview-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i> <span data-i18n="projects.quickView">Quick Preview</span></span>
               <div class="project-card__badges">
                 <span class="project-badge">IoT &bull; 2024</span>
               </div>
@@ -598,9 +604,10 @@
 
           <!-- 6. CRUD App (JavaFX) -->
           <article class="project-card project-card--wide spotlight-card reveal" data-category="web-desktop" data-project-id="crud-app">
-            <div class="project-card__media">
+            <div class="project-card__media" data-open-project="crud-app">
               <img src="images/projects/crud-app.webp" alt="JavaFX MySQL CRUD Desktop Application illustration" class="project-card__img" width="960" height="540" loading="lazy" decoding="async">
               <div class="project-card__overlay"></div>
+              <span class="project-card__preview-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i> <span data-i18n="projects.quickView">Quick Preview</span></span>
               <div class="project-card__badges">
                 <span class="project-badge">Desktop &bull; 2025</span>
               </div>
@@ -630,9 +637,10 @@
 
           <!-- 7. Web Database Interface -->
           <article class="project-card project-card--wide spotlight-card reveal reveal-delay-1" data-category="web-desktop" data-project-id="web-database">
-            <div class="project-card__media">
+            <div class="project-card__media" data-open-project="web-database">
               <img src="images/projects/web-database.webp" alt="Web Database Interface JSP MySQL illustration" class="project-card__img" width="960" height="540" loading="lazy" decoding="async">
               <div class="project-card__overlay"></div>
+              <span class="project-card__preview-hint" aria-hidden="true"><i class="fa-solid fa-expand"></i> <span data-i18n="projects.quickView">Quick Preview</span></span>
               <div class="project-card__badges">
                 <span class="project-badge">Web &bull; 2024</span>
               </div>
@@ -685,7 +693,8 @@
               <h3 class="timeline-col__title" data-i18n="exp.colActivities">Activities &amp; Competitions</h3>
             </div>
 
-            <div class="timeline">
+            <div class="timeline" data-timeline>
+              <span class="timeline__progress" aria-hidden="true"></span>
               <article class="timeline-item spotlight-card">
                 <div class="timeline-item__meta">
                   <span class="timeline-item__date" data-i18n="exp.hackDate">March 2024</span>
@@ -743,7 +752,8 @@
               <h3 class="timeline-col__title" data-i18n="exp.colEdu">Education &amp; Courses</h3>
             </div>
 
-            <div class="timeline">
+            <div class="timeline" data-timeline>
+              <span class="timeline__progress" aria-hidden="true"></span>
               <article class="timeline-item spotlight-card">
                 <div class="timeline-item__meta">
                   <span class="timeline-item__date">2021 &mdash; 2025</span>
@@ -1091,6 +1101,6 @@
   </div>
 
   <!-- Main Script -->
-  <script src="scripts/main.js?v=20261217d" defer></script>
+  <script src="scripts/main.js?v=20261217e" defer></script>
 </body>
 </html>

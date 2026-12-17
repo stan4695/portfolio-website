@@ -85,6 +85,7 @@ const TRANSLATIONS = {
     'projects.badgeThesis': "Bachelor's Thesis",
     'projects.btnDetails': 'Details',
     'projects.btnRepo': 'GitHub Repo',
+    'projects.quickView': 'Quick Preview',
     'proj.parkmate.title': 'ParkMate — Smart Android Parking Assistant',
     'proj.parkmate.desc':
       'Native Kotlin & Jetpack Compose app that automatically remembers where you parked when car Bluetooth disconnects, pairs spots with annotated CameraX photos and paid parking timers, and guides you back via a live sensor compass.',
@@ -285,6 +286,7 @@ const TRANSLATIONS = {
     'projects.badgeThesis': 'Licență',
     'projects.btnDetails': 'Detalii',
     'projects.btnRepo': 'Cod GitHub',
+    'projects.quickView': 'Vezi detalii',
     'proj.parkmate.title': 'ParkMate — Aplicație Android pentru locul de parcare',
     'proj.parkmate.desc':
       'Aplicație nativă Kotlin & Jetpack Compose care salvează automat locul de parcare la deconectarea Bluetooth-ului din mașină, permite poze adnotate cu CameraX, timer de parcare cu plată și ghidare înapoi cu busola.',
@@ -428,6 +430,7 @@ const ROLE_LISTS = {
 let currentLang = document.documentElement.getAttribute('lang') === 'ro' ? 'ro' : 'en';
 let refreshRoleRotator = null;
 let refreshProjectsCount = null;
+let refreshNavPill = null;
 
 function t(key) {
   return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
@@ -444,6 +447,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   initScrollEffects();
   initRoleRotator();
+  initHero3DTilt();
+  initMagneticElements();
+  initMetricCountUp();
   initScrollReveal();
   initAccordions();
   initSpotlightCards();
@@ -688,6 +694,9 @@ function applyLanguage(lang, announce) {
   if (typeof refreshProjectsCount === 'function') {
     refreshProjectsCount();
   }
+  if (typeof refreshNavPill === 'function') {
+    window.requestAnimationFrame(refreshNavPill);
+  }
   if (announce) {
     showToast(t('toast.langSwitched'));
   }
@@ -759,16 +768,53 @@ function initNavigation() {
   });
 }
 
-/* ---------- 4. Scroll Progress, Navbar Shadow, Scroll-Spy & Back to Top ---------- */
+/* ---------- 4. Scroll Progress, Navbar Sliding Pill, Scroll-Spy, Timeline Fill & Back to Top ---------- */
 function initScrollEffects() {
   const navbar = document.getElementById('navbar');
   const scrollProgress = document.getElementById('scrollProgress');
   const backToTop = document.getElementById('backToTop');
+  const navPill = document.getElementById('navPill');
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('[data-nav-link]');
   const mobileLinks = document.querySelectorAll('[data-mobile-link]');
+  const timelines = document.querySelectorAll('[data-timeline]');
 
   let ticking = false;
+  let currentActiveId = '';
+
+  const positionNavPill = () => {
+    if (!navPill) return;
+    const activeLink = document.querySelector('.navbar__link.is-active');
+    if (activeLink && activeLink.offsetWidth > 0) {
+      navPill.style.width = `${activeLink.offsetWidth}px`;
+      navPill.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+      navPill.classList.add('is-visible');
+    } else {
+      navPill.classList.remove('is-visible');
+    }
+  };
+
+  refreshNavPill = positionNavPill;
+
+  const updateTimelines = () => {
+    if (!timelines.length) return;
+    const focalY = window.innerHeight * 0.72;
+
+    timelines.forEach((tl) => {
+      const progressEl = tl.querySelector('.timeline__progress');
+      const rect = tl.getBoundingClientRect();
+      const raw = (focalY - rect.top) / Math.max(1, rect.height);
+      const clamped = Math.min(1, Math.max(0, raw));
+      if (progressEl) {
+        progressEl.style.transform = `scaleY(${clamped})`;
+      }
+
+      tl.querySelectorAll('.timeline-item').forEach((item) => {
+        const itemRect = item.getBoundingClientRect();
+        item.classList.toggle('is-active-node', itemRect.top + 28 <= focalY);
+      });
+    });
+  };
 
   const updateOnScroll = () => {
     const scrollY = window.scrollY;
@@ -801,13 +847,18 @@ function initScrollEffects() {
       activeId = 'contact';
     }
 
-    navLinks.forEach((link) => {
-      link.classList.toggle('is-active', link.dataset.navLink === activeId);
-    });
-    mobileLinks.forEach((link) => {
-      link.classList.toggle('is-active', link.dataset.mobileLink === activeId);
-    });
+    if (activeId !== currentActiveId) {
+      currentActiveId = activeId;
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.navLink === activeId);
+      });
+      mobileLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.mobileLink === activeId);
+      });
+      positionNavPill();
+    }
 
+    updateTimelines();
     ticking = false;
   };
 
@@ -822,6 +873,13 @@ function initScrollEffects() {
     { passive: true }
   );
 
+  window.addEventListener('resize', () => {
+    window.requestAnimationFrame(() => {
+      positionNavPill();
+      updateTimelines();
+    });
+  }, { passive: true });
+
   updateOnScroll();
 
   if (backToTop) {
@@ -829,6 +887,120 @@ function initScrollEffects() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+}
+
+/* ---------- 4B. Desktop Hero 3D Perspective Tilt ---------- */
+function initHero3DTilt() {
+  const visual = document.getElementById('heroVisual');
+  const frame = document.getElementById('portraitFrame');
+  if (!visual || !frame) return;
+
+  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!isFinePointer || reducedMotion) return;
+
+  let raf = null;
+
+  visual.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse' || raf) return;
+      const clientX = e.clientX;
+      const clientY = e.clientY;
+      raf = window.requestAnimationFrame(() => {
+        const rect = frame.getBoundingClientRect();
+        const nx = ((clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+        const ny = ((clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
+        const rotY = Math.max(-1, Math.min(1, nx)) * 6.5;
+        const rotX = Math.max(-1, Math.min(1, ny)) * -5.5;
+        frame.classList.add('is-tilting');
+        frame.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        raf = null;
+      });
+    },
+    { passive: true }
+  );
+
+  visual.addEventListener('pointerleave', () => {
+    frame.classList.remove('is-tilting');
+    frame.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+}
+
+/* ---------- 4C. Subtle Magnetic Pull on Desktop CTAs ---------- */
+function initMagneticElements() {
+  const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!isFinePointer || reducedMotion) return;
+
+  document.querySelectorAll('.magnetic').forEach((el) => {
+    let raf = null;
+    const strength = el.classList.contains('btn--icon') ? 4.5 : 5.5;
+
+    el.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse' || raf) return;
+        const cx = e.clientX;
+        const cy = e.clientY;
+        raf = window.requestAnimationFrame(() => {
+          const rect = el.getBoundingClientRect();
+          const dx = ((cx - (rect.left + rect.width / 2)) / (rect.width / 2)) * strength;
+          const dy = ((cy - (rect.top + rect.height / 2)) / (rect.height / 2)) * strength;
+          el.style.transform = `translate3d(${dx.toFixed(2)}px, ${(dy - 2).toFixed(2)}px, 0)`;
+          raf = null;
+        });
+      },
+      { passive: true }
+    );
+
+    el.addEventListener('pointerleave', () => {
+      el.style.transform = '';
+    });
+  });
+}
+
+/* ---------- 4D. Metric Count-Up Animation ---------- */
+function initMetricCountUp() {
+  const counters = document.querySelectorAll('[data-count-to]');
+  if (!counters.length) return;
+
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion || !('IntersectionObserver' in window)) return;
+
+  const animateCount = (el) => {
+    const target = Number(el.dataset.countTo || 0);
+    const suffix = el.dataset.countSuffix || '';
+    const duration = 850;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = `${Math.round(eased * target)}${suffix}`;
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        el.textContent = `${target}${suffix}`;
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  };
+
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  counters.forEach((el) => obs.observe(el));
 }
 
 /* ---------- 5. Bilingual Typing Role Rotator (pauses when hero is off-screen) ---------- */
