@@ -1,6 +1,9 @@
 (function () {
   'use strict';
   try {
+    if ('scrollRestoration' in history && !window.location.hash) {
+      history.scrollRestoration = 'manual';
+    }
     var savedTheme = localStorage.getItem('portfolio-theme');
     var theme = savedTheme === 'light' || savedTheme === 'dark'
       ? savedTheme

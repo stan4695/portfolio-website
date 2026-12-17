@@ -434,6 +434,10 @@ function t(key) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Always start cleanly at the top on fresh loads without a URL anchor hash
+  if (!window.location.hash) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
   initLiveGradientBackground();
   initTheme();
   initLanguage();
@@ -1031,7 +1035,7 @@ function initProjectFilters() {
 /* ---------- 10. Bilingual Project Details Modal ---------- */
 const PROJECT_DETAILS = {
   parkmate: {
-    image: 'images/projects/parkmate.jpg',
+    image: 'images/projects/parkmate.webp',
     repoUrl: 'https://github.com/stan4695/ParkMate',
     tech: ['Kotlin 2.0', 'Jetpack Compose', 'Material 3', 'Dagger Hilt', 'Room SQLite', 'DataStore', 'CameraX', 'osmdroid'],
     en: {
@@ -1062,7 +1066,7 @@ const PROJECT_DETAILS = {
     }
   },
   ainavassist: {
-    image: 'images/projects/ainavassist.jpg',
+    image: 'images/projects/ainavassist.webp',
     repoUrl: 'https://github.com/stan4695/AINavAssist',
     tech: ['Kotlin', 'YOLOv10n', 'PyTorch', 'TFLite', 'OpenCV', 'ESP32', 'Bluetooth', 'Android TTS', 'CVAT'],
     en: {
@@ -1093,7 +1097,7 @@ const PROJECT_DETAILS = {
     }
   },
   'music-store': {
-    image: 'images/projects/music-store.jpg',
+    image: 'images/projects/music-store.webp',
     repoUrl: 'https://github.com/stan4695/music_store_admin_web',
     tech: ['Java', 'JSP', 'Apache Tomcat 10', 'MySQL', 'HTML5', 'CSS3', 'Bootstrap'],
     en: {
@@ -1122,7 +1126,7 @@ const PROJECT_DETAILS = {
     }
   },
   'obstacle-avoidance': {
-    image: 'images/projects/obstacle-avoidance.jpg',
+    image: 'images/projects/obstacle-avoidance.webp',
     repoUrl: 'https://github.com/stan4695/Obstacle-Detection-Avoidance-System',
     tech: ['C++', 'Intel Galileo Gen 2', 'Arduino IDE', 'HC-SR04 Ultrasonic', 'NPN Transistors', 'DC Motors'],
     en: {
@@ -1151,7 +1155,7 @@ const PROJECT_DETAILS = {
     }
   },
   'esp32-iot': {
-    image: 'images/projects/esp32-iot.jpg',
+    image: 'images/projects/esp32-iot.webp',
     repoUrl: 'https://github.com/stan4695/ESP32_Bluetooth_Wi-Fi_Communication',
     demoUrl: 'https://youtube.com/shorts/0N3MIIEZQ2g',
     tech: ['C++', 'ESP32', 'Wi-Fi HTTP Client', 'Bluetooth Serial', 'Arduino IDE', 'REST API'],
@@ -1179,7 +1183,7 @@ const PROJECT_DETAILS = {
     }
   },
   'crud-app': {
-    image: 'images/projects/crud-app.jpg',
+    image: 'images/projects/crud-app.webp',
     repoUrl: 'https://github.com/stan4695/CRUD-App',
     tech: ['Java', 'JavaFX', 'FXML', 'Scene Builder', 'MySQL', 'JDBC'],
     en: {
@@ -1206,7 +1210,7 @@ const PROJECT_DETAILS = {
     }
   },
   'web-database': {
-    image: 'images/projects/web-database.jpg',
+    image: 'images/projects/web-database.webp',
     repoUrl: 'https://github.com/stan4695/Web-Database-Interface',
     tech: ['Java', 'JSP', 'JavaBeans', 'HTML5', 'CSS3', 'MySQL', 'Apache Tomcat 10'],
     en: {
